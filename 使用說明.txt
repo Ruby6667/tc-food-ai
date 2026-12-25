@@ -1,0 +1,18 @@
+# 台中吃什麼 - Gemini API 快速啟動包
+
+## 資料夾說明
+- `server.js`：後端伺服器（負責呼叫 Gemini API）
+- `package.json`：套件清單
+- `restaurants.json`：24 家台中餐廳打包資料庫（免裝 MySQL）
+- `taichung_food_full.sql`：MySQL 匯入檔（之後想接 MySQL 再用）
+- `.env.example`：環境變數範本
+
+## 3 步驟啟動
+1. 在這個資料夾內建立一個 `public` 資料夾，把你原本的 `index.html` 放進去（`public/index.html`）。
+2. 把 `.env.example` 改名為 `.env`（或用記事本另存新檔成 `.env`），把裡面的文字換成你的 Gemini API Key。
+3. 在這個資料夾的網址列輸入 `cmd` 按 Enter，依序執行：
+   ```
+   npm install
+   npm start
+   ```
+4. 打開瀏覽器前往：http://localhost:3000
