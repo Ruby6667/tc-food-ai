@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>台中吃什麼</title>
+<meta name="claude:search" content="台中美食推薦網站原型「台中吃什麼」，AI 情境感知美食推薦系統，依時間、天氣、同伴、心情與學到的口味調整推薦。使用者用搜尋列選類型、預算、位置，設定不吃辣、不吃海鮮等條件，網站推薦附近餐廳並顯示匹配度與公開的推薦理由、風險提醒。可收藏、線上訂位或電話預訂。米白底、深綠按鈕、手寫標題與美食照片卡片，手機版有底部分頁列，桌機也可使用。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f1e8,#1a1611);--card:light-dark(#ffffff,#25201a);--soft:light-dark(#f3e9da,#302920);--mint:light-dark(#eaf1e6,#1f2a20);--ink:light-dark(#2b2118,#f3ece2);--mute:light-dark(#7a6e62,#a99d8f);--line:light-dark(#ebe1d3,#3a3229);--green:light-dark(#2f5a3c,#7fb98d);--gink:light-dark(#ffffff,#10170f);--tag:light-dark(#f6e8d6,#3a2f22);--tagink:light-dark(#7a4d1e,#f0c99a);--pink:light-dark(#fde3e1,#4a2522);--pinkink:light-dark(#c0392b,#ff9a8c);--star:#f2b01e;--warn:light-dark(#fff4dc,#3a2f14);--warnink:light-dark(#8a5a00,#ffd27a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-padding-top:76px}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+@media(min-width:900px){body{padding-bottom:0}}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.in{max-width:1240px;margin:0 auto;padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+h2{font-size:22px;line-height:1.2;margin:0;display:flex;align-items:center;gap:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+<symbol id="i-fork" viewBox="0 0 24 24"><path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 3c-2 0-3 3-3 7h3v11"/></symbol>
+<symbol id="i-coin" viewBox="0 0 24 24"><ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M10 3l1.8 5.2L17 10l-5.2 1.8L10 17l-1.8-5.2L3 10l5.2-1.8zM18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15 12 20 12 20z"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M5 10v10h5v-6h4v6h5V10"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4M12 17v.5"/></symbol>
+<symbol id="i-data" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11h6M11 8v6"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a1 1 0 0 1-1-1V6a2 2 0 0 1 2-2h11v3"/><circle cx="16" cy="13.5" r="1.3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5 6.5-5s5.7 1.5 6.5 5M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .6 3.2 2.200 3.5 5"/></symbol>
+<symbol id="i-rain" viewBox="0 0 24 24"><path d="M7 15a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 7a4 4 0 0 1 0 8z"/><path d="M8 18l-1 2M12 18l-1 2M16 18l-1 2"/></symbol>
+<symbol id="i-hat" viewBox="0 0 24 24"><path d="M7 14a4 4 0 1 1 2-7.5 4 4 0 0 1 6 0A4 4 0 1 1 17 14v5H7z"/><path d="M7 16h10"/></symbol>
+</svg>
+
+<style>
+.topbar{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top,0px)}
+.topbar .in{display:flex;align-items:center;gap:12px;min-height:60px}
+.brand{display:flex;align-items:center;gap:8px;margin-right:auto;border:0;background:none;padding:0;text-align:left}
+.brand svg{width:36px;height:36px;color:var(--green);stroke-width:1.6}
+.brand b{display:block;font-size:19px;font-weight:900;line-height:1.1}
+.brand small{display:block;font-size:12px;color:var(--mute);line-height:1.2}
+.dnav{display:none;gap:4px}
+.dnav button{border:0;background:none;min-height:44px;padding:6px 12px;display:inline-flex;align-items:center;gap:6px;font-weight:500;border-bottom:3px solid transparent}
+.dnav button[aria-current=true]{border-bottom-color:var(--green);font-weight:700}
+.login{border:1.5px solid var(--ink);background:none;border-radius:10px;min-height:40px;padding:4px 14px;font-weight:700}
+@media(min-width:900px){.dnav{display:flex}}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabbar button{border:0;background:none;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;color:var(--mute);position:relative}
+.tabbar button svg{width:22px;height:22px}
+.tabbar button[aria-current=true]{color:var(--green);font-weight:700}
+.tabbar b{position:absolute;top:6px;left:calc(50% + 6px);background:var(--pinkink);color:#fff;font-size:11px;border-radius:999px;padding:0 5px;line-height:16px}
+.tabbar b:empty{display:none}
+@media(min-width:900px){.tabbar{display:none}}
+</style>
+<header class="topbar">
+<div class="in">
+<button class="brand" data-go="home" aria-label="回首頁"><svg class="i"><use href="#i-hat"/></svg><span><b>台中吃什麼</b><small>智慧美食推薦系統</small></span></button>
+<nav class="dnav" aria-label="主選單">
+<button data-go="home" aria-current="true"><svg class="i"><use href="#i-home"/></svg>首頁</button>
+<button data-go="explore"><svg class="i"><use href="#i-fork"/></svg>美食探索</button>
+<button data-go="chat"><svg class="i"><use href="#i-spark"/></svg>AI 推薦</button>
+<button data-go="trust"><svg class="i"><use href="#i-shield"/></svg>透明機制</button>
+<button data-go="book"><svg class="i"><use href="#i-cal"/></svg>我的訂位</button>
+<button data-go="me"><svg class="i"><use href="#i-user"/></svg>個人中心</button>
+</nav>
+<button class="login" id="loginBtn" data-auth="login">登入</button>
+</div>
+</header>
+<nav class="tabbar" aria-label="分頁">
+<button data-go="home" aria-current="true"><svg class="i"><use href="#i-home"/></svg>首頁</button>
+<button data-go="chat"><svg class="i"><use href="#i-spark"/></svg>AI 推薦</button>
+<button data-go="fav"><svg class="i"><use href="#i-heart"/></svg>收藏<b id="favN"></b></button>
+<button data-go="book"><svg class="i"><use href="#i-cal"/></svg>訂位<b id="bookN"></b></button>
+<button data-go="me"><svg class="i"><use href="#i-user"/></svg>我的</button>
+</nav>
+
+<div id="v-home">
+<style>
+.hero{position:relative;background:#3a2a1c url(img/steak.jpg) 75% center/cover no-repeat;color:#fff;border-radius:0 0 50% 50%/0 0 28px 28px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(32,22,14,.88) 0%,rgba(32,22,14,.62) 55%,rgba(32,22,14,.15) 100%)}
+.hero .in{position:relative;padding-top:34px;padding-bottom:130px}
+@media(min-width:900px){.hero .in{padding-top:44px;padding-bottom:100px}}
+.hand{font-family:"LXGW WenKai TC","Noto Sans TC",cursive;font-weight:700;margin:0;line-height:1.1}
+.hero h1{font-size:clamp(38px,8vw,60px)}
+.hero p{font-size:clamp(21px,4vw,30px);margin:8px 0 0}
+.hero p em{font-style:normal;color:#ffc95a}
+.hero p u{text-decoration:none;background:linear-gradient(transparent 70%,rgba(255,201,90,.55) 70%)}
+.sbox{position:relative;z-index:2;margin-top:-64px}
+.search{background:var(--card);border-radius:20px;box-shadow:0 10px 30px rgba(60,40,20,.14);padding:12px;display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.fld{display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:12px;padding:0 12px;min-height:48px}
+.fld svg{color:var(--mute)}
+.fld input,.fld select{border:0;background:transparent;font-size:16px;min-height:46px;width:100%;outline:0}
+.fld:focus-within{outline:2px solid var(--green)}
+.q{grid-column:1/-1}
+.loc{grid-column:1/-1}
+.go{grid-column:1/-1;border:0;background:var(--green);color:var(--gink);border-radius:12px;min-height:50px;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;gap:8px}
+@media(min-width:900px){.search{grid-template-columns:1.6fr 1fr 1fr 1fr auto;border-radius:999px;padding:8px}.fld{border-radius:999px}.q,.loc,.go{grid-column:auto}.go{border-radius:999px;padding:0 28px}}
+details.more{margin-top:10px;background:var(--card);border-radius:16px;padding:0 14px}
+details.more summary{min-height:48px;display:block;padding:12px 30px 12px 0;position:relative;font-weight:700;cursor:pointer;list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:"＋";position:absolute;right:0;top:12px;color:var(--mute)}
+details.more[open] summary::after{content:"－"}
+details.more summary span{font-weight:400;color:var(--mute);font-size:14px}
+.mg{display:grid;gap:14px;padding-bottom:14px}
+@media(min-width:900px){.mg{grid-template-columns:1.4fr 1fr auto;align-items:end}}
+.mg h3{font-size:15px;margin:0 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;min-height:40px;padding:4px 14px}
+.chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--gink);font-weight:700}
+.ox{flex:1 1 100%;margin-top:6px}
+.chip{white-space:nowrap;flex:none}
+.oxr{display:flex;gap:6px}
+.oxi{flex:1;font-size:16px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg)}
+.oxr .btn{flex:none}
+.oxn{font-size:13px;color:var(--mute);margin:6px 0 0}
+.chip.rmx{background:var(--tag);color:var(--tagink);border-color:transparent}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row select{font-size:16px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:0 10px}
+.sw{display:flex;gap:8px;align-items:center;min-height:44px}
+.sw input{width:22px;height:22px;accent-color:var(--green)}
+.link{border:0;background:none;color:var(--mute);text-decoration:underline;min-height:44px;padding:0 4px}
+#gpsMsg{font-size:14px;color:var(--mute);margin:6px 2px 0}
+#gpsMsg:empty{display:none}
+</style>
+<section class="hero">
+<div class="in">
+<h1 class="hand">今天想吃什麼？</h1>
+<p class="hand">讓我們幫你找到<u><em>最適合</em></u>的台中美食！</p>
+</div>
+</section>
+<div class="in sbox">
+<form class="search" id="sf" role="search">
+<label class="fld q"><svg class="i"><use href="#i-search"/></svg><span class="sr" hidden>搜尋</span><input id="q" type="search" placeholder="搜尋餐廳、料理，例如：拉麵" aria-label="搜尋餐廳或料理"></label>
+<label class="fld"><svg class="i"><use href="#i-fork"/></svg><select id="type" aria-label="料理類型"></select></label>
+<label class="fld"><svg class="i"><use href="#i-coin"/></svg><select id="budget" aria-label="每人預算"></select></label>
+<label class="fld loc"><svg class="i"><use href="#i-pin"/></svg><select id="origin" aria-label="我的位置"></select></label>
+<button class="go" type="submit"><svg class="i"><use href="#i-spark"/></svg>開始推薦</button>
+</form>
+<p id="gpsMsg" role="status"></p>
+<details class="more" id="more">
+<summary>飲食條件與距離 <span id="condSum"></span></summary>
+<div class="mg">
+<div><h3>我不吃</h3><div class="chips" id="noC"></div></div>
+<div><h3><label for="dist">距離範圍</label></h3><div class="row"><select id="dist"></select><label class="sw"><input type="checkbox" id="openOnly">只看營業中</label></div></div>
+<button class="link" id="reset" type="button">清除全部條件</button>
+</div>
+</details>
+</div>
+
+<style>
+.ctxp{background:var(--green);color:var(--gink);border-radius:22px;padding:16px 16px 6px;position:relative;overflow:hidden}
+.ctxp::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.08)}
+.ch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:relative;z-index:1}
+.ch svg{color:#ffc95a}
+.live{font-size:12px;font-weight:700;border:1.5px solid currentColor;border-radius:999px;padding:1px 8px;display:inline-flex;align-items:center;gap:5px}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#7dff9a}
+.cs{font-size:17px;line-height:1.5;margin:10px 0;position:relative;z-index:1}
+.cs b{color:#ffc95a}
+:root[data-theme=dark] .cs b{color:#7a4d1e}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cs b{color:#7a4d1e}}
+.pills{display:flex;flex-wrap:wrap;gap:6px;position:relative;z-index:1}
+.pill{font-size:14px;background:rgba(255,255,255,.16);border-radius:999px;padding:4px 11px;display:inline-flex;gap:5px;align-items:center}
+.pill svg{width:16px;height:16px}
+details.adj{margin-top:10px;border-top:1px solid rgba(255,255,255,.22);position:relative;z-index:1}
+details.adj summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer;list-style:none}
+details.adj summary::-webkit-details-marker{display:none}
+details.adj summary::after{content:"＋";margin-left:auto}
+details.adj[open] summary::after{content:"－"}
+.cgs{display:grid;gap:12px;padding-bottom:12px}
+@media(min-width:900px){.cgs{grid-template-columns:auto 1fr}}
+.mh{font-size:15px;margin:14px 0 8px;position:relative;z-index:1}
+.modes{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,72%);gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;position:relative;z-index:1}
+@media(min-width:640px){.modes{grid-auto-columns:minmax(200px,40%)}}
+@media(min-width:1000px){.modes{grid-auto-flow:row;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible}}
+.mode{scroll-snap-align:start;display:flex;gap:10px;align-items:center;text-align:left;border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:inherit;border-radius:14px;padding:10px 12px;min-height:64px}
+.mode .ic{flex:none;width:40px;height:40px;border-radius:12px;background:rgba(0,0,0,.25);display:grid;place-items:center}
+.mode b{display:block;font-size:16px}
+.mode span.f{display:block;font-size:13px;opacity:.85;line-height:1.35}
+.mode[aria-pressed=true]{background:var(--gink);color:var(--green);border-color:var(--gink)}
+.mode[aria-pressed=true] .ic{background:var(--green);color:var(--gink)}
+.attrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;font-size:14px}
+.attrs div{background:var(--bg);border-radius:10px;padding:6px 10px}
+.attrs div b{display:block;font-size:15px}
+.attrs div.hi{outline:2px solid var(--green)}
+.cgs h3{font-size:14px;margin:0 0 6px;font-weight:700;opacity:.9}
+.ctxp .chip{background:transparent;border-color:rgba(255,255,255,.45);color:inherit}
+.ctxp .chip[aria-pressed=true]{background:var(--gink);border-color:var(--gink);color:var(--green)}
+.ctxp select{font-size:16px;min-height:42px;border-radius:10px;border:1.5px solid rgba(255,255,255,.45);background:var(--card);color:var(--ink);padding:0 8px}
+.cn{font-size:13px;opacity:.85;margin:0}
+.askai{width:100%;margin:0 0 12px;border:0;border-radius:12px;min-height:48px;background:var(--gink);color:var(--green);font-weight:700;display:flex;gap:8px;align-items:center;justify-content:center;padding:8px 12px;text-align:left}
+</style>
+<section class="in sec" id="ctxs">
+<div class="ctxp">
+<div class="ch"><h2><svg class="i"><use href="#i-spark"/></svg>AI 情境感知推薦</h2><span class="live">即時</span></div>
+<p class="cs" id="ctxSum"></p>
+<div class="pills" id="ctxNow"></div>
+<h3 class="mh">選一個情境，推薦會跟著改變</h3>
+<div class="modes" id="modes"></div>
+<button type="button" class="askai" data-go="chat" style="margin-top:10px"><svg class="i"><use href="#i-spark"/></svg>直接用說的：「今晚約會、不吃辣、預算 500」→ 問 AI 美食助理</button>
+<details class="adj" id="adj"><summary>進階：模擬不同時間與天氣</summary>
+<div class="cgs">
+<div><h3><label for="ctxT">時間</label></h3><select id="ctxT"></select></div>
+<div><h3>天氣</h3><div class="chips" id="ctxW"></div></div>
+</div>
+<p class="cn" style="padding-bottom:12px">天氣目前依季節推測；正式版可串接中央氣象署開放資料自動取得即時天氣。</p>
+</details>
+</div>
+</section>
+
+<style>
+.sec{padding-top:28px}
+.sh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.sh select{font-size:16px;min-height:40px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:0 8px}
+.badge{font-size:13px;font-weight:700;background:var(--green);color:var(--gink);border-radius:999px;padding:2px 10px}
+.pick{background:var(--mint);border-radius:22px;padding:16px}
+.pk{background:var(--card);border-radius:18px;overflow:hidden;display:grid;grid-template-columns:1fr}
+.pk .ph{aspect-ratio:16/10}
+.pk .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px}
+@media(min-width:700px){.pk{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.pk .ph{aspect-ratio:auto;height:100%;min-height:260px}}
+.ph{position:relative;background:var(--soft);overflow:hidden}
+.ph img,.ph svg.art{width:100%;height:100%;object-fit:cover;display:block}
+.heart{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.35);display:grid;place-items:center;color:#fff}
+.heart svg{width:22px;height:22px}
+.heart[aria-pressed=true] svg{fill:#ff5a4a;stroke:#ff5a4a}
+.nm{display:flex;align-items:start;gap:8px;justify-content:space-between}
+.nm h3{margin:0;font-size:20px;line-height:1.25}
+.match{flex:none;background:var(--pink);color:var(--pinkink);font-weight:700;font-size:14px;border-radius:999px;padding:3px 10px}
+.rt{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.rt .s{color:var(--star)}
+.rt b{color:var(--ink)}
+.pr{font-size:18px;font-weight:700}
+.open{color:var(--green);font-weight:700}.closed{color:var(--pinkink);font-weight:700}
+.reasons{border-top:1px dashed var(--line);padding-top:8px}
+.reasons h4{margin:0 0 4px;font-size:15px;display:flex;align-items:center;gap:6px}
+.reasons h4 svg{color:var(--star)}
+.reasons ul{list-style:none;margin:0;padding:0;display:grid;gap:3px;font-size:15px}
+.reasons li{display:flex;gap:6px;align-items:start}
+.reasons li svg{color:var(--green);margin-top:2px;width:18px;height:18px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;background:var(--tag);color:var(--tagink);border-radius:8px;padding:2px 9px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.btn{flex:1 1 auto;min-height:44px;border-radius:12px;padding:6px 14px;font-weight:700;border:1.5px solid var(--line);background:var(--card);display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;color:inherit}
+.btn.p{background:var(--green);border-color:var(--green);color:var(--gink)}
+.demo{font-size:13px;color:var(--mute);margin:8px 0 0}
+</style>
+<section class="in sec" id="pick">
+<div class="pick">
+<div class="sh"><h2><svg class="i" style="color:var(--star)"><use href="#i-spark"/></svg>AI 智慧推薦 <span class="badge">為你量身打造</span></h2><button class="btn p" data-go="chat" style="flex:none">和 AI 聊聊 <svg class="i"><use href="#i-arrow"/></svg></button></div>
+<div id="best"></div>
+</div>
+<p class="demo">店家、菜單、電話皆為示範資料；照片取自設計稿，僅示意料理類型。</p>
+</section>
+
+<style>
+.grid{display:grid;gap:12px;grid-template-columns:1fr}
+.rc{background:var(--card);border-radius:16px;overflow:hidden;display:grid;grid-template-columns:112px minmax(0,1fr);box-shadow:0 2px 10px rgba(60,40,20,.06)}
+.rc .ph{min-height:100%}
+.rc .body{padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.rc h3{font-size:17px;margin:0;line-height:1.3}
+.rc .pr{font-size:16px}
+.rc .why{font-size:13px;color:var(--mute);display:flex;gap:4px;align-items:start}
+.rc .why svg{width:16px;height:16px;color:var(--green);margin-top:2px}
+.rc .heart{top:6px;right:auto;left:6px;width:36px;height:36px}
+.rc .heart svg{width:19px;height:19px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.rc{grid-template-columns:1fr}.rc .ph{aspect-ratio:16/9}.rc .heart{left:auto;right:8px}}
+.rc button.open-d{all:unset;cursor:pointer;display:contents}
+.empty{background:var(--card);border-radius:18px;padding:26px;text-align:center}
+.empty h3{margin:0 0 6px}
+</style>
+<section class="in sec" id="hot">
+<div class="sh"><h2 id="count">附近推薦</h2><label>排序 <select id="sort"><option value="score">匹配度</option><option value="dist">距離最近</option><option value="rating">評分最高</option><option value="price">價格最低</option></select></label></div>
+<div class="grid" id="list"></div>
+</section>
+
+<style>
+.cats{display:grid;grid-auto-flow:column;grid-auto-columns:42%;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+@media(min-width:640px){.cats{grid-auto-columns:23%}}
+@media(min-width:1000px){.cats{grid-auto-flow:row;grid-template-columns:repeat(8,minmax(0,1fr));overflow:visible}}
+.cat{scroll-snap-align:start;position:relative;border:0;padding:0;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:var(--soft)}
+.cat img,.cat svg.art{width:100%;height:100%;object-fit:cover;display:block}
+.cat span{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 6px;color:#fff;font-weight:700;background:linear-gradient(transparent,rgba(0,0,0,.7));text-align:left}
+.cat[aria-pressed=true]{outline:3px solid var(--green);outline-offset:2px}
+</style>
+<section class="in sec" id="explore">
+<div class="sh"><h2>精選美食分類</h2><button class="link" id="catAll" type="button">看全部</button></div>
+<div class="cats" id="cats"></div>
+</section>
+
+<style>
+.trust{background:var(--card);border-radius:22px;padding:18px;margin-top:28px}
+.trust .h{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.trust .h svg{width:44px;height:44px;color:var(--green);flex:none}
+.trust .h p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.tri{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:700px){.tri{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tri div{background:var(--bg);border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center}
+.tri svg{width:34px;height:34px;color:var(--green);flex:none}
+.tri b{display:block}
+.tri span{font-size:14px;color:var(--mute)}
+footer{padding:28px 0 20px;color:var(--mute);font-size:13px;text-align:center}
+</style>
+<section class="in" id="trust">
+<div class="trust">
+<div class="h"><svg class="i"><use href="#i-shield"/></svg><div><h2>高透明度・低風險的推薦</h2><p>不只推薦美食，也讓你知道為什麼推薦</p></div></div>
+<div class="tri">
+<div><svg class="i"><use href="#i-bulb"/></svg><p style="margin:0"><b>推薦理由公開</b><span>每家店都列出匹配度的計分方式</span></p></div>
+<div><svg class="i"><use href="#i-check"/></svg><p style="margin:0"><b>資料來源清楚</b><span>評分、評論數與營業時間一併顯示</span></p></div>
+<div><svg class="i"><use href="#i-data"/></svg><p style="margin:0"><b>風險提醒機制</b><span>快打烊、公休、過敏風險即時提醒</span></p></div>
+</div>
+</div>
+</section>
+<footer class="in">台中吃什麼・智慧美食推薦系統（示範原型）</footer>
+</div>
+
+<style>
+.page{padding-top:20px;padding-bottom:30px}
+.page h1{font-size:clamp(26px,5vw,34px);margin:0 0 14px;line-height:1.1}
+.bk{background:var(--card);border-radius:16px;padding:14px;margin-bottom:10px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center}
+.bk .ph{width:72px;height:72px;border-radius:12px}
+.bk h3{margin:0;font-size:17px}
+.bk .meta{font-size:14px;color:var(--mute)}
+.bk .btns{grid-column:1/-1}
+.bk.cx{opacity:.55}
+.panel{background:var(--card);border-radius:18px;padding:16px;margin-bottom:12px}
+.panel h3{margin:0 0 8px;font-size:17px}
+.panel p{margin:0 0 8px;color:var(--mute);font-size:15px}
+</style>
+<section class="in page" id="v-fav" hidden><h1>我的收藏</h1><div class="grid" id="favList"></div></section>
+<section class="in page" id="v-book" hidden><h1>我的訂位</h1><div id="bookList"></div></section>
+<style>
+#v-chat{max-width:820px;margin:0 auto;display:flex;flex-direction:column;height:calc(100dvh - 61px - 76px - env(safe-area-inset-bottom,0px))}
+@media(min-width:900px){#v-chat{height:calc(100dvh - 61px)}}
+#v-chat[hidden]{display:none}
+.chd{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.bot{width:40px;height:40px;border-radius:50%;background:var(--green);color:var(--gink);display:grid;place-items:center;flex:none}
+.bot svg{color:#ffc95a}
+.chd b{display:block;font-size:17px;line-height:1.2}
+.chd span{font-size:13px;color:var(--mute)}
+.chd .clr{margin-left:auto;border:1.5px solid var(--line);background:var(--card);border-radius:10px;min-height:40px;padding:0 12px;font-size:14px}
+.msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
+.m{display:flex;gap:8px;align-items:flex-end;max-width:100%}
+.m .bot{width:32px;height:32px}
+.m .bot svg{width:16px;height:16px}
+.bb{padding:10px 14px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.6;max-width:min(85%,560px)}
+.m.u{justify-content:flex-end}
+.m.u .bb{background:var(--green);color:var(--gink);border-bottom-right-radius:6px}
+.m.a .bb{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px}
+.m.a .wrap{display:flex;flex-direction:column;gap:8px;max-width:min(88%,580px)}
+.m.a .wrap .bb{max-width:100%}
+.dots span{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mute);margin-right:4px;animation:bl 1s infinite}
+.dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}
+@keyframes bl{0%,100%{opacity:.25}50%{opacity:1}}
+.mc{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;align-items:center}
+.mc .ph{width:72px;height:72px;border-radius:10px}
+.mc b{display:block;font-size:16px;line-height:1.3}
+.mc .meta{font-size:13px}
+.mc .btns{grid-column:1/-1;margin:0}
+.mc .btn{min-height:40px;font-size:15px}
+.sugg{display:flex;gap:6px;overflow-x:auto;padding:0 16px 8px;scrollbar-width:none}
+.sugg button{flex:none;border:1.5px solid var(--green);color:var(--green);background:var(--card);border-radius:999px;min-height:40px;padding:0 14px;font-size:15px}
+.cin{display:flex;gap:8px;padding:10px 16px 12px;border-top:1px solid var(--line);background:var(--bg)}
+.cin textarea{flex:1;resize:none;font-size:16px;line-height:1.4;min-height:48px;max-height:120px;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card)}
+.cin button{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--green);color:var(--gink);display:grid;place-items:center}
+.cin button:disabled{opacity:.4}
+.cnote{font-size:12px;color:var(--mute);text-align:center;padding:0 16px 6px;margin:0}
+</style>
+<section id="v-chat" hidden aria-label="AI 美食助理">
+<div class="chd"><div class="bot"><svg class="i"><use href="#i-spark"/></svg></div><div><b>AI 美食助理</b><span id="aiMode">離線示範模式</span></div><button class="clr" id="chatClear" type="button">新對話</button></div>
+<div class="msgs" id="msgs" aria-live="polite"></div>
+<div class="sugg" id="sugg"></div>
+<form class="cin" id="cf"><textarea id="ci" rows="1" placeholder="想吃什麼？直接跟我說" aria-label="輸入訊息" enterkeyhint="send"></textarea><button type="submit" id="cs" aria-label="送出"><svg class="i"><use href="#i-arrow"/></svg></button></form>
+<p class="cnote">只推薦本站資料庫中的餐廳（示範資料），過敏請向店家確認。</p>
+</section>
+<section class="in page" id="v-me" hidden>
+<h1>個人中心</h1>
+<div class="panel" id="acct"></div>
+<div class="panel"><h3>我的飲食偏好</h3><p>設定一次，之後每次推薦都會自動套用。</p><div class="chips" id="noC2"></div></div>
+<div class="panel"><h3>AI 記住的口味</h3><p>依你看過、收藏和訂位的餐廳自動學習，推薦時會加入「口味」分數。</p><div class="bars" id="tasteBars"></div><button class="link" id="tasteReset" type="button">清除口味紀錄</button></div>
+<div class="panel"><h3>常用位置</h3><div class="row"><select id="origin2" aria-label="常用位置"></select></div></div>
+<div class="panel"><h3>我的紀錄</h3><div class="btns"><button class="btn" data-go="fav"><svg class="i"><use href="#i-heart"/></svg>收藏 <span id="favN2"></span></button><button class="btn" data-go="book"><svg class="i"><use href="#i-cal"/></svg>訂位 <span id="bookN2"></span></button></div></div>
+</section>
+
+<style>
+dialog{border:0;padding:0;background:var(--card);color:var(--ink);width:100%;max-width:100%;max-height:92%;margin:auto 0 0;border-radius:22px 22px 0 0}
+@media(min-width:700px){dialog{width:min(620px,calc(100% - 32px));margin:auto;border-radius:22px;max-height:calc(100% - 40px)}}
+dialog::backdrop{background:rgba(25,18,10,.55)}
+.dh{position:sticky;top:0;z-index:2;background:var(--card);padding:12px 16px;display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line)}
+.dh h2{flex:1;font-size:19px}
+.x{border:0;background:var(--soft);width:40px;height:40px;border-radius:50%;font-size:22px;line-height:1}
+.db{padding:14px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+.db .ph{border-radius:14px;aspect-ratio:16/8;margin-bottom:12px}
+.db h3{font-size:16px;margin:16px 0 8px;display:flex;gap:6px;align-items:center}
+.menu{list-style:none;margin:0;padding:0}
+.menu li{display:flex;gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.menu li.bad{opacity:.4}
+.menu .n{flex:1;min-width:7em}
+.ft{font-size:12px;border-radius:6px;padding:1px 6px}
+.ft.s{background:#ffe1d9;color:#9b2410}.ft.f{background:#d9eefc;color:#0b4f7a}.ft.b{background:#f2e3d3;color:#6e3d12}.ft.v{background:#dcf3e3;color:#165c35}
+.bars{display:grid;gap:6px;font-size:14px}
+.bars div{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3em;gap:8px;align-items:center}
+.bars i{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;display:block}
+.bars i span{display:block;height:100%;background:var(--green)}
+.bars b{text-align:right}
+.warn{background:var(--warn);color:var(--warnink);border-radius:12px;padding:10px 12px;font-size:15px}
+.warn li{margin-left:-6px}
+.warn ul{margin:4px 0 0;padding-left:20px}
+.okk{background:var(--mint);border-radius:12px;padding:10px 12px;font-size:15px}
+.rv{background:var(--bg);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:15px}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px}
+.slot{min-height:44px;border:1.5px solid var(--line);background:var(--card);border-radius:10px;font-weight:700}
+.slot[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--gink)}
+.slot:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.step{display:flex;align-items:center;gap:10px}
+.step button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-size:22px;font-weight:700}
+.step output{font-size:22px;font-weight:900;min-width:3em;text-align:center}
+.fg{display:grid;gap:4px;margin-bottom:12px}
+.fg>label,.fg>span{font-weight:700;font-size:15px}
+.fg input,.fg select,.fg textarea{font-size:16px;min-height:46px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg);width:100%}
+.err{color:var(--pinkink);font-size:14px;min-height:1.2em;margin:4px 0}
+.done{text-align:center}
+.done svg{width:64px;height:64px;color:var(--green)}
+.code{font-size:28px;font-weight:900;letter-spacing:.04em;color:var(--green)}
+.sum{background:var(--bg);border-radius:12px;padding:12px 14px;text-align:left;margin:12px 0}
+.callbox{background:var(--bg);border-radius:14px;padding:14px;margin-top:10px}
+.callbox b{font-size:24px}
+.meta{font-size:14px;color:var(--mute)}
+dialog.authd{width:min(480px,calc(100% - 24px));margin:auto;border-radius:24px;border:1px solid var(--line)}
+.authd .dh{background:transparent;border:0;padding:12px 12px 0;justify-content:flex-end}
+.authd .dh h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.auth{padding:0 18px 8px}
+.auth h3{font-size:clamp(26px,6vw,32px);line-height:1.1;margin:0;font-weight:900}
+.auth .sub{color:var(--mute);margin:8px 0 20px}
+.auth .fg input{background:var(--card);border-radius:12px;min-height:50px;padding:0 14px}
+.pw{position:relative}
+.pw input{padding-right:64px!important}
+.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--mute);min-height:40px;padding:0 10px;font-size:14px}
+.auth .go2{width:100%;border:0;background:var(--green);color:var(--gink);border-radius:12px;min-height:52px;font-weight:700;font-size:17px;margin-top:6px}
+.auth .sw2{text-align:center;margin:18px 0 6px;color:var(--mute)}
+.auth .sw2 button{border:0;background:none;color:var(--green);font-weight:700;text-decoration:underline;padding:4px;min-height:44px}
+.auth .nt{text-align:center;font-size:13px;color:var(--mute);margin:0}
+.av{width:52px;height:52px;border-radius:50%;background:var(--green);color:var(--gink);display:grid;place-items:center;font-size:22px;font-weight:900;flex:none}
+.who{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.who b{display:block;font-size:18px}
+</style>
+<dialog id="dlg" aria-labelledby="dT"><div class="dh"><h2 id="dT"></h2><button class="x" id="dX" aria-label="關閉">×</button></div><div class="db" id="dB"></div></dialog>
+
+<script>
+{
+const LS='tcfood.v1';
+const ORIG=[['台中車站',24.1372,120.6868],['逢甲夜市',24.1790,120.6460],['一中街',24.1497,120.6849],['勤美誠品綠園道',24.1510,120.6634],['七期・秋紅谷',24.1676,120.6403],['審計新村',24.1449,120.6623],['東海大學',24.1810,120.6000],['高鐵台中站',24.1121,120.6158],['北屯・大坑',24.1700,120.7150]];
+const NO=[['s','不吃辣'],['f','不吃海鮮'],['b','不吃牛'],['v','只吃素']];
+const WANT=['麵','飯','火鍋','小吃','早午餐','甜點','燒烤','日式'];
+const CATIMG={麵:'ramen',飯:'lurou',日式:'sushi',燒烤:'steak',小吃:'tw'};
+const BUD=[[9999,'不限預算'],[150,'$150 以下'],[300,'$300 以下'],[600,'$600 以下'],[1000,'$1000 以下']];
+const DIST=[[1,'1 公里內'],[3,'3 公里內'],[5,'5 公里內'],[10,'10 公里內'],[99,'不限距離']];
+const R=[
+['綠川老麵舖','中區',24.1405,120.6835,['麵'],110,4.5,892,'10:30','20:00',1,'綠川旁三十年老麵攤，乾麵醬汁是招牌。',[['招牌乾麵',70,'v'],['紅燒牛肉麵',160,'b'],['麻辣乾拌麵',90,'sv'],['鮮肉餛飩湯',60,''],['燙青菜',40,'v']],'ramen'],
+['柳川鍋物所','西區',24.1418,120.6720,['火鍋'],380,4.4,1204,'11:30','23:00',-1,'個人小火鍋，湯頭可選不辣與蔬食。',[['昆布雞肉鍋',320,''],['麻辣鴨血鍋',360,'s'],['海鮮豪華鍋',480,'f'],['雪花牛鍋',420,'b'],['蔬食養生鍋',300,'v']],''],
+['一中巷口小吃','北區',24.1490,120.6858,['小吃'],80,4.3,2310,'15:00','24:00',-1,'一中商圈學生愛店，一次吃到好幾樣台中小吃。',[['肉圓',45,''],['豬血糕',35,''],['炸花枝丸',60,'f'],['麻辣臭豆腐',70,'sv'],['蔥油餅',40,'v']],'tw'],
+['逢甲炭烤巷','西屯',24.1795,120.6455,['燒烤','小吃'],220,4.2,1876,'17:00','01:00',-1,'逢甲夜市旁的炭烤串燒，宵夜時段人最多。',[['鹽烤雞腿',120,''],['炭烤透抽',180,'f'],['麻辣烤玉米',70,'sv'],['牛五花串',150,'b'],['烤香菇',60,'v']],'steak'],
+['審計晨光早午餐','西區',24.1452,120.6628,['早午餐'],260,4.6,958,'08:00','16:00',2,'審計新村老宿舍改建，窗邊座位很搶手。',[['班尼迪克蛋',260,''],['煙燻鮭魚貝果',240,'f'],['蔬菜烘蛋',220,'v'],['厚切牛肉堡',290,'b'],['鬆餅拼盤',230,'v']],''],
+['勤美職人拉麵','西區',24.1515,120.6640,['麵','日式'],290,4.5,1532,'11:30','21:30',-1,'濃厚豚骨湯熬十二小時，另有蔬菜拉麵。',[['豚骨拉麵',270,''],['辣味噌拉麵',290,'s'],['魚介沾麵',300,'f'],['蔬菜拉麵',260,'v']],'ramen'],
+['七期海港丼','西屯',24.1665,120.6420,['日式','飯'],420,4.4,744,'11:00','21:00',1,'每日漁港直送生魚，丼飯份量大。',[['綜合生魚丼',480,'f'],['炙燒鮭魚丼',420,'f'],['和牛丼',520,'b'],['親子丼',280,'']],'sushi'],
+['南屯老街飯湯','南屯',24.1380,120.6430,['飯','小吃'],100,4.3,612,'06:30','14:00',3,'南屯老街早午市，爌肉飯配魚肚湯。',[['爌肉飯',60,''],['雞肉飯',50,''],['虱目魚肚湯',90,'f'],['滷白菜',40,'v'],['辣味油豆腐',35,'sv']],'lurou'],
+['大坑山腳素食麵','北屯',24.1755,120.7300,['麵'],120,4.4,418,'11:00','20:00',-1,'全素麵館，爬完大坑步道的人常來。',[['香椿拌麵',80,'v'],['麻辣素麵',100,'sv'],['素什錦湯麵',110,'v'],['豆皮飯',90,'v']],'ramen'],
+['東海藝術街咖哩','龍井',24.1825,120.5990,['飯'],200,4.3,690,'11:30','20:30',4,'東海藝術街小巷裡的日式咖哩。',[['雞腿咖哩飯',200,''],['牛筋咖哩飯',230,'b'],['海鮮咖哩飯',250,'f'],['野菜咖哩飯',180,'v'],['辛口豬肉咖哩',210,'s']],'don'],
+['台中站前豆花','中區',24.1388,120.6855,['甜點'],60,4.5,1120,'12:00','22:00',-1,'手工豆花與芋圓，逛完車站商圈的甜點。',[['花生豆花',50,'v'],['芋圓豆花',60,'v'],['粉粿冰',65,'v']],''],
+['公益路燒肉亭','南屯',24.1500,120.6520,['燒烤','日式'],680,4.6,2045,'17:00','23:30',-1,'公益路餐廳一條街上的燒肉店，適合聚餐。',[['和牛燒肉套餐',880,'b'],['豬梅花燒肉套餐',520,''],['海鮮燒烤盤',650,'f'],['蔬菜拼盤',180,'v'],['辣味噌烤雞',380,'s']],'steak'],
+['精明一街義麵坊','西區',24.1575,120.6560,['麵'],330,4.2,563,'11:30','21:00',-1,'精明一街露天座位，義大利麵與燉飯。',[['青醬雞肉麵',320,''],['辣味茄汁麵',300,'sv'],['蛤蜊白酒麵',360,'f'],['野菇燉飯',310,'v'],['牛排義大利麵',420,'b']],'pasta'],
+['北屯阿嬤米糕','北屯',24.1650,120.6990,['飯','小吃'],70,4.4,834,'07:00','15:00',0,'在地人吃了三代的米糕和四神湯。',[['米糕',45,''],['四神湯',50,''],['肉羹湯',55,''],['炒米粉',40,'']],'lurou'],
+['高鐵站前牛肉麵','烏日',24.1135,120.6170,['麵'],180,4.1,510,'10:00','21:00',-1,'高鐵站附近，搭車前很方便。',[['清燉牛肉麵',180,'b'],['紅燒牛肉麵',180,'b'],['麻辣牛肉麵',200,'sb'],['番茄雞湯麵',150,''],['陽春麵',60,'v']],'ramen'],
+['草悟道鬆餅屋','西區',24.1530,120.6630,['甜點','早午餐'],220,4.3,921,'10:00','21:00',-1,'草悟道散步途中的鬆餅與冰淇淋。',[['莓果鬆餅',220,'v'],['太妃糖鬆餅',200,'v'],['煙燻雞肉鬆餅',260,''],['抹茶冰淇淋',120,'v']],''],
+['文心路麻辣火鍋','南屯',24.1530,120.6470,['火鍋'],520,4.4,1650,'11:30','02:00',-1,'開到凌晨兩點的麻辣鍋，也有不辣菌菇鍋。',[['麻辣鴛鴦鍋',480,'s'],['牛肉拼盤',380,'b'],['海鮮拼盤',420,'f'],['菌菇鍋',380,'v'],['豬肉拼盤',320,'']],''],
+['東區眷村麵食館','東區',24.1365,120.6990,['麵'],90,4.2,455,'10:30','20:00',1,'手擀麵條與現包餃子，眷村口味。',[['炸醬麵',75,''],['酸辣湯餃',85,'s'],['牛肉餡餅',50,'b'],['素蒸餃',60,'v'],['酸菜白肉麵',90,'']],'ramen'],
+['忠孝夜市鹹酥雞','南區',24.1310,120.6900,['小吃'],120,4.0,1380,'17:00','01:00',-1,'忠孝夜市排隊鹹酥雞。',[['鹹酥雞',80,''],['炸魷魚',100,'f'],['甜不辣',40,'f'],['炸杏鮑菇',60,'v'],['胡椒辣雞翅',90,'s']],'tw'],
+['西屯港式點心樓','西屯',24.1640,120.6450,['飯'],350,4.3,780,'11:00','22:00',-1,'港式點心現點現蒸，可訂包廂。',[['鮮蝦餃',140,'f'],['蜜汁叉燒包',100,''],['港式蘿蔔糕',90,''],['滑蛋牛肉飯',220,'b'],['蔬菜腸粉',110,'v']],'tw'],
+['大里溫州大餛飩','大里',24.1000,120.6800,['麵','小吃'],85,4.2,390,'07:00','19:00',-1,'皮薄餡大的溫州餛飩。',[['溫州大餛飩湯',75,''],['麻醬乾拌麵',45,'v'],['紅油抄手',85,'s']],'ramen'],
+['中興街手作甜湯','西區',24.1468,120.6680,['甜點'],70,4.4,605,'13:00','23:00',-1,'冬天燒仙草、夏天杏仁豆腐。',[['燒仙草',60,'v'],['紅豆湯圓',65,'v'],['杏仁豆腐',70,'v']],''],
+['逢甲越南河粉','西屯',24.1780,120.6470,['麵'],140,4.2,970,'11:00','22:00',-1,'清甜牛骨湯頭，也有素食河粉。',[['牛肉河粉',150,'b'],['雞肉河粉',130,''],['酸辣海鮮河粉',170,'sf'],['素食河粉',120,'v'],['越式法國麵包',80,'']],'ramen'],
+['三民路韓式拌飯','北區',24.1460,120.6800,['飯'],210,4.3,712,'11:00','21:00',-1,'石鍋拌飯與小菜無限續。',[['石鍋拌飯',200,''],['辣炒年糕',150,'sv'],['海鮮煎餅',220,'f'],['韓式烤牛肉飯',260,'b'],['嫩豆腐鍋',190,'sf']],'bibim']
+].map((a,i)=>({id:'r'+(i+1),name:a[0],area:a[1],lat:a[2],lng:a[3],types:a[4],price:a[5],rating:a[6],rc:a[7],o:a[8],c:a[9],off:a[10],desc:a[11],menu:a[12].map(m=>({n:m[0],p:m[1],f:m[2]})),img:a[13],phone:'04-555-'+String(101+i).padStart(4,'0')}));
+const RV=['份量足，價格實在，下次還會再來。','服務親切，出餐速度快。','假日要等一下，建議先訂位。','口味偏清淡，喜歡重口味的可以加醬。','環境乾淨，適合帶家人來。'];
+const DN=['日','一','二','三','四','五','六'];
+const TAG={s:'辣',f:'海鮮',b:'牛',v:'素'};
+// 情境標籤 S一個人 D約會 F家庭 G朋友 W熱食 C冰涼 L清淡 H吃飽 N宵夜 M早餐
+const CTXT=['SWHF','SDWH','SGNH','GNH','DFLM','SDWH','DSLC','SFWM','SFLW','SDHW','SDFCL','DGFHN','DGH','SFWM','SWH','DFC','GFWHN','SFWH','SGNH','FGW','SWLM','SDWCN','SLW','SDWH'];
+// [氛圍,隱私,份量,優惠,出餐分鐘,等候分鐘,座位數,交通便利,室內]
+const AT=[[2,1,4,'',5,10,24,5,1],[4,3,4,'平日午間套餐 9 折',12,15,50,4,1],[1,1,3,'學生證送飲料',5,15,20,4,0],[2,1,3,'',15,20,30,3,0],[5,4,3,'',20,30,28,3,1],[3,2,4,'',8,25,22,4,1],[4,3,4,'',12,20,30,3,1],[1,1,4,'',3,5,30,2,0],[2,2,4,'',8,5,32,1,1],[4,4,4,'學生套餐折 20 元',10,10,20,2,1],[2,1,3,'',3,5,30,5,1],[5,5,4,'生日當月送和牛一份',20,30,120,3,1],[5,4,3,'',15,15,40,3,1],[1,1,3,'',3,5,25,2,0],[2,1,4,'',6,5,40,5,1],[4,3,2,'',15,20,30,4,1],[3,4,5,'4 人同行 1 人免鍋底',10,25,150,3,1],[2,1,4,'麵條免費加大',6,10,30,2,1],[1,1,4,'',10,15,0,3,0],[3,4,3,'',12,20,160,3,1],[1,1,4,'',4,5,20,3,1],[3,2,3,'',3,5,24,4,1],[2,1,4,'午間加 30 元送春捲',7,10,40,3,1],[3,2,5,'小菜無限續',8,10,45,4,1]];
+R.forEach((r,i)=>{r.tg=CTXT[i];const a=AT[i];r.at={amb:a[0],priv:a[1],por:a[2],deal:a[3],serve:a[4],wait:a[5],seats:a[6],transit:a[7],indoor:a[8]}});
+const MODES=[['date','情侶約會','氛圍、裝潢、隱私性','heart'],['save','月底省錢','價格、份量、優惠','wallet'],['lunch','上班午休','出餐速度、距離、等候時間','clock'],['group','朋友聚餐','座位數量、多人偏好、餐點多樣性','users'],['rain','下雨天','交通便利性、室內空間','rain']];
+const CT=[['now','現在'],['8','早上 8:00'],['12','中午 12:00'],['15','下午 3:00'],['19','晚上 7:00'],['23','深夜 11:00']];
+const CW=[['auto','依季節'],['sun','晴朗'],['hot','炎熱'],['rain','下雨'],['cold','寒冷']];
+const PT={早餐:['早午餐','小吃','飯'],午餐:['飯','麵','小吃','日式'],下午茶:['甜點','早午餐'],晚餐:['火鍋','燒烤','日式','飯','麵'],宵夜:['小吃','燒烤','火鍋','甜點']};
+const WL={sun:'晴朗',hot:'炎熱',rain:'下雨',cold:'寒冷'};
+
+const D={origin:0,gps:null,no:[],want:[],budget:9999,dist:5,openOnly:false,sort:'score',q:'',fav:[],books:[],ctx:{t:'now',w:'auto',mode:''},taste:{},noX:[]};
+let S=Object.assign({},D);
+try{const j=JSON.parse(localStorage.getItem(LS)||'null');if(j){S=Object.assign({},D,j,{gps:null,q:''});if(!BUD.some(b=>b[0]===S.budget))S.budget=9999;if(!DIST.some(b=>b[0]===S.dist))S.dist=5;S.ctx=Object.assign({},D.ctx,S.ctx,{t:'now'});S.taste=S.taste||{};S.noX=Array.isArray(S.noX)?S.noX:[]}}catch(e){}
+const save=()=>{try{const{gps,q,...k}=S;localStorage.setItem(LS,JSON.stringify(k))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const mins=t=>{const[h,m]=t.split(':').map(Number);return h*60+m};
+const ico=(n,c='')=>`<svg class="i ${c}"><use href="#i-${n}"/></svg>`;
+
+const ART={火鍋:['#b5432a','#e9774f'],甜點:['#c98a5a','#f2c79c'],早午餐:['#b98b3e','#f0d08a'],def:['#8a5a34','#d8a46a']};
+function art(type){const[a,b]=ART[type]||ART.def;const g='g'+Math.random().toString(36).slice(2,7);
+ const top=type==='火鍋'?'<path d="M70 70q8-14 0-26M100 66q8-14 0-26M130 70q8-14 0-26" stroke="#fff" stroke-width="5" fill="none" opacity=".7" stroke-linecap="round"/>':type==='甜點'?'<circle cx="82" cy="88" r="13" fill="#fff6e8"/><circle cx="104" cy="84" r="13" fill="#7a3b22"/><circle cx="124" cy="90" r="12" fill="#f4d7a8"/>':'<ellipse cx="100" cy="86" rx="22" ry="16" fill="#fff"/><circle cx="100" cy="86" r="9" fill="#f6b51e"/>';
+ return `<svg class="art" viewBox="0 0 200 125" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${b}"/><stop offset="1" stop-color="${a}"/></linearGradient></defs><rect width="200" height="125" fill="url(#${g})"/><ellipse cx="100" cy="112" rx="70" ry="10" fill="#000" opacity=".18"/>${top}<path d="M40 92h120a60 26 0 0 1-120 0z" fill="#fbf4ea"/><path d="M40 92h120" stroke="#3a2a1c" stroke-width="3"/><text x="12" y="20" font-size="13" fill="#fff" opacity=".85" font-family="sans-serif">${type}</text></svg>`}
+const photo=r=>r.img?`<img src="img/${r.img}.jpg" alt="${esc(r.types[0])}料理示意照片" loading="lazy">`:art(r.types[0]);
+
+function here(){return S.gps||{lat:ORIG[S.origin][1],lng:ORIG[S.origin][2],name:ORIG[S.origin][0]}}
+function km(a,b){const r=x=>x*Math.PI/180,dl=r(b.lat-a.lat),dg=r(b.lng-a.lng);const h=Math.sin(dl/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dg/2)**2;return 2*6371*Math.asin(Math.sqrt(h))*1.25}
+const travel=k=>k<=1.2?'步行 '+Math.max(1,Math.round(k*1000/75))+' 分':'車程約 '+Math.round(k/0.45+3)+' 分';
+const fmtKm=k=>k<1?Math.round(k*100)*10+' m':k.toFixed(1)+' km';
+function openState(r,now=new Date()){
+ const t=now.getHours()*60+now.getMinutes(),o=mins(r.o);let c=mins(r.c);if(c<=o)c+=1440;
+ const day=now.getDay(),prev=(day+6)%7;
+ if(r.off!==day&&t>=o&&t<c)return{open:true,left:c-t,txt:'營業中・至 '+r.c};
+ if(c>1440&&r.off!==prev&&t<c-1440)return{open:true,left:c-1440-t,txt:'營業中・至 '+r.c};
+ if(r.off===day)return{open:false,txt:'今日公休'};
+ return{open:false,txt:t<o?r.o+' 開門':'今日已打烊'};
+}
+function cnow(){const n=new Date();return S.ctx.t==='now'?n:new Date(n.getFullYear(),n.getMonth(),n.getDate(),+S.ctx.t,0)}
+const period=h=>h>=5&&h<10?'早餐':h>=10&&h<14?'午餐':h>=14&&h<17?'下午茶':h>=17&&h<21?'晚餐':'宵夜';
+function weather(){if(S.ctx.w!=='auto')return S.ctx.w;const m=new Date().getMonth()+1;return m===12||m<=2?'cold':m>=6&&m<=9?'hot':'sun'}
+function twScore(r,st,k){
+ if(!st.open)return{pts:0,why:[]};
+ const pd=period(cnow().getHours()),w=weather(),tg=r.tg,why=[];let pts=0;
+ const pt=r.types.find(t=>PT[pd].includes(t));
+ if(pd==='宵夜'&&tg.includes('N')){pts+=5;why.push('宵夜時段還開著（至 '+r.c+'）')}
+ else if(pd==='早餐'&&tg.includes('M')){pts+=5;why.push('早餐時段就開門（'+r.o+' 起）')}
+ else if(pt){pts+=4;why.push(pd+'時段適合吃'+pt)}
+ if(w==='cold'&&tg.includes('W')){pts+=5;why.push('天氣'+(S.ctx.w==='auto'?'偏涼':'寒冷')+'，適合熱湯熱食')}
+ else if(w==='hot'&&tg.includes('C')){pts+=5;why.push('天氣炎熱，來點冰涼的')}
+ else if(w==='hot'&&tg.includes('L')){pts+=3;why.push('天熱吃清爽一點')}
+ else if(w==='rain'&&k<=1.2&&r.at.indoor){pts+=5;why.push('下雨天，'+travel(k)+'就到')}
+ else if(w==='sun')pts+=2;
+ return{pts:Math.min(10,pts),why};
+}
+function modeScore(r,k){
+ const m=S.ctx.mode,a=r.at,why=[];let p=0;
+ if(!m)return{pts:0,why};
+ if(m==='date'){p=a.amb*1.6+a.priv*1.4;if(a.amb>=4)why.push('氛圍佳、裝潢有特色（'+a.amb+'/5）');if(a.priv>=4)why.push('座位有隱私'+(a.seats>=100?'，有包廂':''));if(!why.length)why.push('氛圍 '+a.amb+'/5、隱私 '+a.priv+'/5')}
+ if(m==='save'){p=(r.price<=100?7:r.price<=200?5:r.price<=350?2:0)+a.por+(a.deal?3:0);why.push('每人只要 $'+r.price);if(a.por>=4)why.push('份量大（'+a.por+'/5）');if(a.deal)why.push('優惠：'+a.deal)}
+ if(m==='lunch'){p=(a.serve<=6?6:a.serve<=10?4:a.serve<=15?2:0)+(k<=1?5:k<=2?2:0)+(a.wait<=10?4:a.wait<=20?2:0);why.push('出餐約 '+a.serve+' 分鐘、等候約 '+a.wait+' 分鐘');if(k<=1.2)why.push(travel(k)+'，午休來回不趕')}
+ if(m==='group'){const fl=new Set(r.menu.flatMap(x=>[...x.f])),veg=r.menu.some(x=>x.f.includes('v')),mild=r.menu.filter(x=>!x.f.includes('s')).length>=3;
+  p=(a.seats>=100?6:a.seats>=40?4:a.seats>=28?2:0)+(r.menu.length>=5?3:1)+(veg&&mild?3:veg||mild?1:0)+(r.tg.includes('G')?3:0);
+  if(a.seats>=28)why.push('座位多（約 '+a.seats+' 位）');if(r.menu.length>=5)why.push(r.menu.length+' 種菜色可以一起分食');if(veg&&mild)why.push('吃素、不吃辣的朋友也有得選')}
+ if(m==='rain'){p=a.transit*1.6+(a.indoor?5:0)+(k<=0.8?2:0);if(a.transit>=4)why.push('交通方便，近公車站與車站');if(a.indoor)why.push('室內座位不怕淋雨');if(k<=0.8)why.push(fmtKm(k)+'就到')}
+ return{pts:Math.min(25,Math.round(p*25/15)),why};
+}
+function tasteScore(r){const v=Object.values(S.taste);if(!v.length)return{pts:0};const mx=Math.max(...v);let t='',b=0;r.types.forEach(x=>{const c=S.taste[x]||0;if(c>b){b=c;t=x}});return{pts:Math.round(5*b/mx),t}}
+function learn(r,w){r.types.forEach(t=>S.taste[t]=(S.taste[t]||0)+w);save()}
+const ING={花生:['花生','麻醬','豬血糕'],香菜:['豬血糕','肉圓','河粉','四神湯','肉羹'],蛋:['蛋','班尼迪克','鬆餅','親子丼','拌飯','煎餅'],豬肉:['豬','爌肉','米糕','肉圓','肉羹','叉燒','排骨','餛飩','抄手','炸醬','白肉','豚骨','鮮肉','四神湯','蘿蔔糕','鹹酥雞'],雞肉:['雞'],奶:['鬆餅','冰淇淋','青醬','燉飯','白酒','班尼迪克'],豆類:['豆花','豆腐','豆皮'],芋頭:['芋'],內臟:['鴨血','豬血','四神湯'],生食:['生魚','鮭魚丼']};
+const ALIAS={豬:'豬肉',雞:'雞肉',雞蛋:'蛋',蛋類:'蛋',牛奶:'奶',乳製品:'奶',奶製品:'奶',起司:'奶',花生醬:'花生',黃豆:'豆類',豆腐:'豆類',大豆:'豆類',芋:'芋頭',鴨血:'內臟',豬血:'內臟',生魚片:'生食'};
+const ingKey=t=>ALIAS[t]||t;
+function ingHit(m,t){const k=ingKey(t),kw=ING[k];if(!kw)return m.n.includes(t);if(k==='豬肉'&&m.f.includes('v'))return false;return kw.some(x=>m.n.includes(x))}
+let oOpen=false;
+function addX(v){const L=String(v).split(/[,，、\s]+/).map(x=>x.trim().slice(0,10)).filter(Boolean);L.forEach(t=>{if(!S.noX.includes(t))S.noX.push(t)});oOpen=true;upd()}
+function fits(m){if(S.noX.some(t=>ingHit(m,t)))return false;if(S.no.includes('v')&&!m.f.includes('v'))return false;return!S.no.some(k=>k!=='v'&&m.f.includes(k))}
+function evaluate(r){
+ const k=km(here(),r),ok=r.menu.filter(fits),st=openState(r,cnow()),dmax=S.dist>=99?15:S.dist,tw=twScore(r,st,k),md=modeScore(r,k),ts=tasteScore(r),cx={why:[...md.why,...tw.why]};
+ const p={評分:Math.round(r.rating*8),距離:Math.round(Math.max(0,1-k/dmax)*15),預算:S.budget>=9999?7:(r.price<=S.budget*0.7?10:6),條件符合:Math.round(ok.length/r.menu.length*5),時間天氣:tw.pts,情境模式:md.pts,口味:ts.pts};
+ if(!S.ctx.mode)delete p.情境模式;
+ const max=S.ctx.mode?110:85;
+ return{r,k,ok,st,p,cx,ts,sc:Math.min(99,Math.round(Object.values(p).reduce((a,b)=>a+b,0)/max*100))};
+}
+function qmatch(r){const q=S.q.trim();if(!q)return true;return r.name.includes(q)||r.area.includes(q)||r.types.some(t=>q.includes(t)||t.includes(q))||r.menu.some(m=>m.n.includes(q))}
+function results(){
+ return R.map(evaluate).filter(e=>e.ok.length>=Math.min(2,e.r.menu.length)&&e.r.price<=S.budget&&e.k<=S.dist&&(!S.want.length||e.r.types.some(t=>S.want.includes(t)))&&(!S.openOnly||e.st.open)&&qmatch(e.r))
+ .sort((a,b)=>S.sort==='dist'?a.k-b.k:S.sort==='rating'?b.r.rating-a.r.rating:S.sort==='price'?a.r.price-b.r.price:b.sc-a.sc);
+}
+function reasons(e){
+ const r=e.r,a=[...e.cx.why];
+ if(e.ts.pts>=3)a.push('你最近常看'+e.ts.t+'，AI 記住了你的口味');
+ if(S.want.length)a.push('符合你想吃的'+r.types.filter(t=>S.want.includes(t)).join('、'));
+ const nl=[...S.no.map(k=>NO.find(n=>n[0]===k)[1]),...S.noX.map(t=>'不吃'+t)];
+ if(nl.length)a.push(e.ok.length+' 道菜符合「'+nl.join('、')+'」');
+ if(S.q.trim())a.push('符合搜尋「'+S.q.trim()+'」');
+ a.push(S.budget<9999?'每人約 $'+r.price+'，在你的預算內':'每人約 $'+r.price);
+ a.push('距離 '+fmtKm(e.k)+'，'+travel(e.k));
+ if(r.rating>=4.5)a.push('評分 '+r.rating+'，附近評價前段');
+ return a;
+}
+const heart=r=>`<button class="heart" data-fav="${r.id}" aria-pressed="${S.fav.includes(r.id)}" aria-label="收藏 ${esc(r.name)}">${ico('heart')}</button>`;
+const rating=r=>`<span class="s">★</span><b>${r.rating.toFixed(1)}</b>（${r.rc>=1000?(r.rc/1000).toFixed(1)+'k':r.rc} 則評價）`;
+function bestCard(e){
+ const r=e.r;
+ return `<div class="pk"><div class="ph">${photo(r)}${heart(r)}</div><div class="body">
+<div class="nm"><h3>${esc(r.name)}</h3><span class="match">匹配度 ${e.sc}%</span></div>
+<div class="rt">${rating(r)}<span>${r.area}</span><span class="${e.st.open?'open':'closed'}">${e.st.txt}</span></div>
+<div class="pr">$${Math.min(...r.menu.map(m=>m.p))}–${Math.max(...r.menu.map(m=>m.p))}</div>
+<div class="reasons"><h4>${ico('bulb')}推薦原因</h4><ul>${reasons(e).slice(0,4).map(t=>`<li>${ico('check')}<span>${t}</span></li>`).join('')}</ul></div>
+<div class="btns"><button class="btn" data-detail="${r.id}">查看詳情 ${ico('arrow')}</button><button class="btn p" data-book="${r.id}">${ico('cal')}線上訂位</button></div></div></div>`;
+}
+function rowCard(e){
+ const r=e.r;
+ return `<article class="rc"><div class="ph">${photo(r)}${heart(r)}</div><div class="body">
+<button class="open-d" data-detail="${r.id}"><h3>${esc(r.name)}</h3></button>
+<div class="rt">${rating(r)}</div>
+<div class="rt"><span class="pr">$${r.price}/人</span><span>${fmtKm(e.k)}</span><span class="${e.st.open?'open':'closed'}">${e.st.txt}</span></div>
+<div class="why">${ico('check')}<span>${reasons(e)[0]}</span></div>
+<div class="tags">${r.types.map(t=>`<span class="tag">${t}</span>`).join('')}<span class="tag">匹配 ${e.sc}%</span></div>
+<div class="btns"><button class="btn" data-detail="${r.id}">詳情</button><button class="btn p" data-book="${r.id}">訂位</button></div>
+</div></article>`;
+}
+function renderHome(){
+ const L=results();
+ $('best').innerHTML=L.length?bestCard(L[0]):`<div class="empty"><h3>條件有點嚴格，找不到餐廳</h3><p>試試放寬距離或預算，或換個類型。</p><button class="btn p" id="widen">放寬到 10 公里、不限預算</button></div>`;
+ $('count').textContent=L.length>1?`${here().name}附近還有 ${L.length-1} 家`:'附近推薦';
+ $('list').innerHTML=L.length>1?L.slice(1).map(rowCard).join(''):(L.length?'<div class="empty"><p>只找到上面這一家，放寬條件可以看到更多。</p></div>':'');
+ const c=[],nl=[...S.no.map(k=>NO.find(n=>n[0]===k)[1]),...S.noX.map(t=>'不吃'+t)];if(nl.length)c.push(nl.join('、'));c.push(DIST.find(d=>d[0]===S.dist)[1]);if(S.openOnly)c.push('營業中');
+ $('condSum').textContent='・'+c.join('・');
+}
+function renderCtx(){
+ const n=cnow(),pd=period(n.getHours()),w=weather(),mo=MODES.find(x=>x[0]===S.ctx.mode);
+ const tl=S.ctx.t==='now'?'現在 '+pad(n.getHours())+':'+pad(n.getMinutes()):CT.find(x=>x[0]===String(S.ctx.t))[1];
+ const wn=w==='cold'&&S.ctx.w==='auto'?'偏涼':WL[w];
+ const focus=[];
+ if(mo)focus.push(mo[2].replace(/、/g,'、')+'表現好的店');
+ focus.push((pd==='宵夜'?'還開著的':'')+PT[pd].slice(0,2).join('、'));
+ if(w==='cold')focus.push('熱湯熱食');if(w==='hot')focus.push('冰涼清爽的');if(w==='rain'&&S.ctx.mode!=='rain')focus.push('走路就到的近店');
+ const tv=Object.entries(S.taste).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>x[0]);
+ $('ctxSum').innerHTML=`${tl}，<b>${pd}時段</b>、天氣${wn}${mo?'，情境是<b>'+mo[1]+'</b>':''} → 優先推薦${focus.join('，以及')}${tv.length?'；也參考你常看的'+tv.join('、'):''}。`;
+ $('ctxNow').innerHTML=[['clock',tl+'・'+pd],['rain','天氣 '+wn+(S.ctx.w==='auto'?'（依季節推測）':'')],mo?[mo[3],mo[1]]:null,tv.length?['bulb','口味：'+tv.join('、')]:null].filter(Boolean).map(([i,t])=>`<span class="pill">${ico(i)}${t}</span>`).join('');
+ $('modes').innerHTML=MODES.map(m=>`<button type="button" class="mode" data-mode="${m[0]}" aria-pressed="${S.ctx.mode===m[0]}"><span class="ic">${ico(m[3])}</span><span><b>${m[1]}</b><span class="f">${m[2]}</span></span></button>`).join('');
+}
+function renderMe(){
+ const E=Object.entries(S.taste).sort((a,b)=>b[1]-a[1]),mx=E.length?E[0][1]:1;
+ $('tasteBars').innerHTML=E.length?E.map(([t,v])=>`<div><span>${t}</span><i><span style="width:${v/mx*100}%"></span></i><b>${v}</b></div>`).join(''):'<p class="meta" style="margin:0">還沒有紀錄。看看餐廳詳情、收藏或訂位後，AI 就會開始記住你的口味。</p>';
+}
+function renderFav(){
+ const L=R.filter(r=>S.fav.includes(r.id)).map(evaluate);
+ $('favList').innerHTML=L.length?L.map(rowCard).join(''):'<div class="empty"><h3>還沒有收藏</h3><p>在餐廳照片上按愛心，就會出現在這裡。</p></div>';
+}
+function renderBook(){
+ const L=S.books.slice().sort((a,b)=>(a.cx-b.cx)||(a.d+a.t).localeCompare(b.d+b.t));
+ $('bookList').innerHTML=L.length?L.map(b=>{const r=R.find(x=>x.id===b.rid),dt=new Date(b.d+'T00:00');return `<div class="bk${b.cx?' cx':''}"><div class="ph">${photo(r)}</div><div><h3>${esc(r.name)}</h3><div>${b.d.slice(5).replace('-','/')}（${DN[dt.getDay()]}）${b.t}・${b.n} 位</div><div class="meta">${b.code}・${esc(b.name)}${b.cx?'・已取消':''}${b.note?'・'+esc(b.note):''}</div></div>${b.cx?'':`<div class="btns"><button class="btn" data-call="${r.id}">${ico('phone')}聯絡店家</button><button class="btn" data-cancel="${b.code}">取消訂位</button></div>`}</div>`}).join(''):'<div class="empty"><h3>目前沒有訂位</h3><p>在推薦的餐廳按「訂位」就能預約。</p></div>';
+}
+function counts(){const f=S.fav.length,b=S.books.filter(x=>!x.cx).length;$('favN').textContent=f||'';$('bookN').textContent=b||'';$('favN2').textContent=f;$('bookN2').textContent=b}
+function renderAll(){renderCtx();renderHome();renderFav();renderBook();renderMe();counts()}
+
+function drawControls(){
+ const og=(S.gps?'<option value="gps">目前位置</option>':'')+ORIG.map((o,i)=>`<option value="${i}">${o[0]}</option>`).join('')+'<option value="locate">使用目前位置…</option>';
+ $('origin').innerHTML=og;$('origin').value=S.gps?'gps':String(S.origin);
+ $('origin2').innerHTML=ORIG.map((o,i)=>`<option value="${i}">${o[0]}</option>`).join('');$('origin2').value=String(S.origin);
+ $('type').innerHTML='<option value="">不限類型</option>'+WANT.map(w=>`<option>${w}</option>`).join('');$('type').value=S.want.length===1?S.want[0]:'';
+ $('budget').innerHTML=BUD.map(b=>`<option value="${b[0]}">${b[1]}</option>`).join('');$('budget').value=String(S.budget);
+ $('dist').innerHTML=DIST.map(b=>`<option value="${b[0]}">${b[1]}</option>`).join('');$('dist').value=String(S.dist);
+ const op=oOpen||S.noX.length>0;
+ const chips=NO.map(([k,l])=>`<button type="button" class="chip" data-no="${k}" aria-pressed="${S.no.includes(k)}">${l}</button>`).join('')+`<button type="button" class="chip" data-other="1" aria-pressed="${op}" aria-expanded="${op}">其他</button>`+(op?`<div class="ox"><div class="oxr"><input type="text" class="oxi" placeholder="例如：香菜、花生、蛋" aria-label="輸入其他不吃的食物" enterkeyhint="done"><button type="button" class="btn p oxa">加入</button></div>${S.noX.length?`<div class="chips" style="margin-top:6px">${S.noX.map(t=>`<button type="button" class="chip rmx" data-rmx="${esc(t)}" aria-label="移除 ${esc(t)}">不吃${esc(t)} ×</button>`).join('')}</div>`:''}<p class="oxn">常見食材（花生、香菜、蛋、豬肉、雞肉、奶、豆類、芋頭、內臟、生食）有對照表；其他字詞依菜名比對，可能比不到，過敏請直接問店家。</p></div>`:'');
+ $('noC').innerHTML=chips;$('noC2').innerHTML=chips;
+ $('cats').innerHTML=WANT.map(w=>`<button class="cat" data-cat="${w}" aria-pressed="${S.want.length===1&&S.want[0]===w}">${CATIMG[w]?`<img src="img/${CATIMG[w]}.jpg" alt="" loading="lazy">`:art(w)}<span>${w}</span></button>`).join('');
+ $('ctxT').innerHTML=CT.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('');$('ctxT').value=String(S.ctx.t);
+ const cc=(L,k)=>L.map(x=>`<button type="button" class="chip" data-cx="${k}:${x[0]}" aria-pressed="${S.ctx[k]===x[0]}">${x[1]}</button>`).join('');
+ $('ctxW').innerHTML=cc(CW,'w');
+ $('openOnly').checked=S.openOnly;$('sort').value=S.sort;$('q').value=S.q;
+}
+function upd(){save();drawControls();renderAll()}
+const scrollTo=id=>{const el=$(id);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})};
+
+function locate(){
+ const m=$('gpsMsg');
+ const fail=()=>{m.textContent='這個預覽環境無法取得定位（正式網站會用手機 GPS），請先選你附近的地標。';drawControls()};
+ if(!navigator.geolocation)return fail();
+ m.textContent='定位中…';
+ try{navigator.geolocation.getCurrentPosition(p=>{const{latitude:lat,longitude:lng}=p.coords;
+  if(lat<23.95||lat>24.45||lng<120.45||lng>121.0){m.textContent='你目前不在台中市，先用選擇的地標推薦。';return drawControls()}
+  S.gps={lat,lng,name:'目前位置'};m.textContent='';upd()},fail,{timeout:8000})}catch(e){fail()}
+}
+$('origin').addEventListener('change',e=>{const v=e.target.value;if(v==='locate')return locate();if(v!=='gps'){S.gps=null;S.origin=+v}upd()});
+$('origin2').addEventListener('change',e=>{S.gps=null;S.origin=+e.target.value;upd()});
+$('type').addEventListener('change',e=>{S.want=e.target.value?[e.target.value]:[];upd()});
+$('budget').addEventListener('change',e=>{S.budget=+e.target.value;upd()});
+$('dist').addEventListener('change',e=>{S.dist=+e.target.value;upd()});
+$('openOnly').addEventListener('change',e=>{S.openOnly=e.target.checked;upd()});
+$('sort').addEventListener('change',e=>{S.sort=e.target.value;upd()});
+let qt;$('q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{S.q=e.target.value;renderHome()},200)});
+$('sf').addEventListener('submit',e=>{e.preventDefault();S.q=$('q').value;renderHome();scrollTo('pick')});
+$('reset').addEventListener('click',()=>{oOpen=false;Object.assign(S,{noX:[],no:[],want:[],budget:9999,dist:5,openOnly:false,sort:'score',q:''});upd()});
+$('ctxT').addEventListener('change',e=>{S.ctx.t=e.target.value==='now'?'now':e.target.value;upd()});
+$('tasteReset').addEventListener('click',()=>{S.taste={};upd()});
+$('catAll').addEventListener('click',()=>{S.want=[];upd();scrollTo('hot')});
+
+function show(v){
+ const sect={chat:'chat',home:'home',explore:'home',pick:'home',ctxs:'home',trust:'home',fav:'fav',book:'book',me:'me'}[v]||'home';
+ ['home','fav','book','me','chat'].forEach(x=>$('v-'+x).hidden=x!==sect);
+ if(sect==='chat'){window.scrollTo(0,0);renderChat();setTimeout(()=>{const m=$('msgs');m.scrollTop=m.scrollHeight},0)}
+ document.querySelectorAll('[data-go]').forEach(b=>{if(b.closest('.dnav,.tabbar'))b.setAttribute('aria-current',b.dataset.go===v||(v==='home'&&b.dataset.go==='home'))});
+ if(sect==='home'&&v!=='home')requestAnimationFrame(()=>scrollTo(v));else window.scrollTo(0,0);
+}
+
+const dlg=$('dlg');
+function openDlg(t,html){if(!html.includes('class="auth"'))dlg.classList.remove('authd');$('dT').textContent=t;$('dB').innerHTML=html;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+$('dX').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+function risks(e){
+ const r=e.r,a=[];
+ if(!e.st.open)a.push(e.st.txt==='今日公休'?'今天公休（每週'+DN[r.off]+'），建議改天或選其他店。':'目前沒有營業，'+e.st.txt+'。');
+ else if(e.st.left<=60)a.push('再 '+e.st.left+' 分鐘就打烊，趕過去可能來不及點餐。');
+ const md=S.ctx.mode;
+ if((md==='rain'||weather()==='rain')&&!r.at.indoor)a.push('座位在戶外或半戶外，下雨天可能淋到雨。');
+ if(md==='lunch'&&r.at.wait>20)a.push('尖峰等候約 '+r.at.wait+' 分鐘，午休時間可能不夠。');
+ if(md==='group'&&r.at.seats<28)a.push('座位只有約 '+r.at.seats+' 位，多人聚餐建議先訂位。');
+ if(r.rc<600)a.push('評論數只有 '+r.rc+' 則，評分參考性較低。');
+ const ex=S.no.filter(k=>k!=='v'&&r.menu.some(m=>m.f.includes(k)));
+ if(ex.length)a.push('店裡也有含'+ex.map(k=>TAG[k]).join('、')+'的菜，若是過敏請先向店家確認是否共用廚具。');
+ if(S.noX.length)a.push('「其他」不吃的食物（'+S.noX.join('、')+'）是依菜名比對，醬料或配料不一定比得到，過敏請先向店家確認。');
+ if(S.no.includes('v')&&!r.menu.every(m=>m.f.includes('v')))a.push('這家不是全素餐廳，素食餐點可能與葷食共用鍋具。');
+ return a;
+}
+function detail(id){
+ const r=R.find(x=>x.id===id),e=evaluate(r),n=+id.slice(1),rk=risks(e),mx={評分:40,距離:15,預算:10,條件符合:5,時間天氣:10,情境模式:25,口味:5};learn(r,1);
+ openDlg(r.name,`<div class="ph">${photo(r)}${heart(r)}</div>
+<div class="rt">${rating(r)}<span>${r.area}・${fmtKm(e.k)}・${travel(e.k)}</span><span class="${e.st.open?'open':'closed'}">${e.st.txt}</span></div>
+<p style="margin:8px 0">${r.desc}</p>
+<div class="meta">營業 ${r.o}–${r.c}${r.off>=0?'・每週'+DN[r.off]+'公休':'・全年無休'}・每人約 $${r.price}・${r.phone}</div>
+<h3>${ico('bulb')}匹配度 ${e.sc}% 怎麼算</h3>${e.cx.why.length?`<p class="meta" style="margin:0 0 8px">情境加分：${e.cx.why.join('、')}</p>`:''}
+<div class="bars">${Object.entries(e.p).map(([k,v])=>`<div><span>${k}</span><i><span style="width:${v/mx[k]*100}%"></span></i><b>${v}/${mx[k]}</b></div>`).join('')}</div>
+<h3>${ico('data')}店家情境資訊</h3>
+<div class="attrs">${(()=>{const a=r.at,m=S.ctx.mode,hi=k=>({date:['amb','priv'],save:['por','deal'],lunch:['serve','wait'],group:['seats'],rain:['transit','indoor']}[m]||[]).includes(k)?' class="hi"':'';return `<div${hi('amb')}>氛圍裝潢<b>${a.amb}/5</b></div><div${hi('priv')}>隱私性<b>${a.priv}/5</b></div><div${hi('por')}>份量<b>${a.por}/5</b></div><div${hi('deal')}>優惠<b>${a.deal||'無'}</b></div><div${hi('serve')}>出餐速度<b>約 ${a.serve} 分</b></div><div${hi('wait')}>尖峰等候<b>約 ${a.wait} 分</b></div><div${hi('seats')}>座位數<b>${a.seats?'約 '+a.seats+' 位':'外帶為主'}</b></div><div${hi('transit')}>交通便利<b>${a.transit}/5</b></div><div${hi('indoor')}>座位區<b>${a.indoor?'室內':'戶外／半戶外'}</b></div>`})()}</div>
+<p class="meta" style="margin:6px 0 0">外框標示的是目前情境模式看重的項目（示範資料）。</p>
+<h3>${ico('alert')}風險提醒</h3>
+${rk.length?`<div class="warn"><ul>${rk.map(t=>`<li>${t}</li>`).join('')}</ul></div>`:'<div class="okk">目前沒有需要注意的事項。</div>'}
+<h3>菜單${S.no.length||S.noX.length?'（淡色為不符合你條件的菜）':''}</h3>
+<ul class="menu">${r.menu.map(m=>`<li class="${fits(m)?'':'bad'}"><span class="n">${m.n}</span>${[...m.f].map(k=>`<span class="ft ${k}">${TAG[k]}</span>`).join('')}<b>$${m.p}</b></li>`).join('')}</ul>
+<h3>評論（示範）</h3>${[0,1].map(j=>`<div class="rv"><b style="color:var(--star)">${'★'.repeat(5-((n+j)%2))}</b><br>${RV[(n+j*2)%RV.length]}</div>`).join('')}
+<div class="btns" style="margin-top:12px"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${r.lat},${r.lng}" target="_blank" rel="noopener">${ico('pin')}導航</a><button class="btn" data-call="${r.id}">${ico('phone')}電話預訂</button><button class="btn p" data-book="${r.id}">${ico('cal')}線上訂位</button></div>`);
+}
+function call(id){
+ const r=R.find(x=>x.id===id);
+ openDlg('電話預訂',`<p style="margin-top:0">直接打給<b>${esc(r.name)}</b>確認位子，適合當天臨時要去或人數較多。</p>
+<div class="callbox"><div class="meta">店家電話</div><b>${r.phone}</b><div class="meta">營業 ${r.o}–${r.c}${r.off>=0?'・每週'+DN[r.off]+'公休':''}</div></div>
+<div class="btns" style="margin-top:12px"><a class="btn p" href="tel:${r.phone.replace(/-/g,'')}">${ico('phone')}撥打電話</a><button class="btn" data-book="${r.id}">改用線上訂位</button></div>
+<p class="meta">部分瀏覽器無法直接撥號，請用手機撥上方號碼（示範號碼）。</p>`);
+}
+// ---- 帳號（示範：只存在這台裝置）
+const AK='tcfood.acct';
+let A={users:{},cur:''};
+try{const j=JSON.parse(localStorage.getItem(AK)||'null');if(j&&j.users)A=j}catch(e){}
+const saveA=()=>{try{localStorage.setItem(AK,JSON.stringify(A))}catch(e){}};
+const me=()=>A.cur&&A.users[A.cur]?{email:A.cur,...A.users[A.cur]}:null;
+async function hp(p,em){const t=em+'|'+p;try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))|0;return'f'+h}}
+const emailOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+function renderAcct(){
+ const u=me(),b=$('loginBtn');
+ b.textContent=u?'嗨，'+u.name:'登入';b.dataset.auth=u?'me':'login';
+ $('acct').innerHTML=u?`<div class="who"><div class="av">${esc(u.name.slice(0,1))}</div><div><b>${esc(u.name)}</b><span class="meta">${esc(u.email)}</span></div></div><p>已登入。收藏、訂位和口味偏好會跟著這個帳號（示範版只存在這台裝置）。</p><button class="btn" data-auth="logout">登出</button>`
+ :`<h3>登入／註冊</h3><p>登入後即可同步你的收藏、搜尋紀錄與口味偏好。</p><div class="btns"><button class="btn p" data-auth="login">登入</button><button class="btn" data-auth="register">免費註冊</button></div>`;
+}
+function pwField(id,ph,ac){return `<div class="pw"><input type="password" id="${id}" placeholder="${ph}" autocomplete="${ac}"><button type="button" data-pw="${id}" aria-label="顯示密碼">顯示</button></div>`}
+function authDlg(mode,prefill=''){
+ dlg.classList.add('authd');
+ const reg=mode==='register';
+ openDlg(reg?'註冊':'登入',`<form class="auth" id="af" novalidate>
+<h3>${reg?'建立帳號':'歡迎回來'}</h3>
+<p class="sub">${reg?'註冊後 AI 會記住你的口味，推薦越用越準。':'登入後即可同步你的收藏、搜尋紀錄與口味偏好。'}</p>
+${reg?'<div class="fg"><label for="aN">暱稱</label><input type="text" id="aN" placeholder="例如：小明" autocomplete="nickname" maxlength="20"></div>':''}
+<div class="fg"><label for="aE">Email</label><input type="email" id="aE" placeholder="you@example.com" autocomplete="email" inputmode="email" value="${esc(prefill)}"></div>
+<div class="fg"><label for="aP">密碼</label>${pwField('aP',reg?'至少 6 個字元':'請輸入密碼',reg?'new-password':'current-password')}</div>
+${reg?`<div class="fg"><label for="aP2">確認密碼</label>${pwField('aP2','再輸入一次密碼','new-password')}</div>`:''}
+<p class="err" id="aErr" role="alert"></p>
+<button class="go2" type="submit">${reg?'註冊':'登入'}</button>
+<p class="sw2">${reg?'已經有帳號？<button type="button" data-auth="login">登入</button>':'還沒有帳號？<button type="button" data-auth="register">免費註冊</button>'}</p>
+<p class="nt">此為示範原型，帳號與資料只存在這台裝置的瀏覽器，請勿使用真實密碼。</p>
+</form>`);
+ $('af').addEventListener('submit',async ev=>{ev.preventDefault();const er=$('aErr'),em=$('aE').value.trim().toLowerCase(),pw=$('aP').value;
+  if(!emailOk(em))return er.textContent='請輸入正確的 Email。';
+  if(reg){const nm=$('aN').value.trim();
+   if(!nm)return er.textContent='請填寫暱稱。';
+   if(pw.length<6)return er.textContent='密碼至少 6 個字元。';
+   if(pw!==$('aP2').value)return er.textContent='兩次輸入的密碼不一樣。';
+   if(A.users[em])return er.textContent='這個 Email 已經註冊過，請直接登入。';
+   A.users[em]={name:nm,h:await hp(pw,em)};
+  }else{
+   if(!pw)return er.textContent='請輸入密碼。';
+   const u=A.users[em];
+   if(!u)return er.textContent='找不到這個帳號，要不要先免費註冊？';
+   if(u.h!==await hp(pw,em))return er.textContent='密碼不正確，請再試一次。';
+  }
+  A.cur=em;saveA();renderAcct();dlg.close();
+ });
+ setTimeout(()=>{const f=$(reg?'aN':(prefill?'aP':'aE'));if(f)f.focus()},50);
+}
+dlg.addEventListener('close',()=>dlg.classList.remove('authd'));
+let B=null;
+function slotsFor(r,dstr){
+ const out=[],o=mins(r.o),c0=mins(r.c),c=(c0<=o?c0+1440:c0)-60,now=new Date(),today=ymd(now)===dstr,t=now.getHours()*60+now.getMinutes();
+ for(let m=Math.ceil(o/30)*30;m<=Math.min(c,1410);m+=30){
+  const full=((r.name.length*7+m+Number(dstr.slice(-2))*13)%11)<2;
+  out.push({t:pad(Math.floor(m/60))+':'+pad(m%60),dis:full||(today&&m<=t+30),full});
+ }
+ return out;
+}
+function dayOpts(r){const a=[],d=new Date();for(let i=0;i<14;i++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);if(x.getDay()!==r.off)a.push(x)}return a}
+function book(id){const r=R.find(x=>x.id===id);B={rid:id,d:ymd(dayOpts(r)[0]),t:'',n:2,name:'',phone:'',note:''};drawBook()}
+function drawBook(){
+ const r=R.find(x=>x.id===B.rid),days=dayOpts(r),sl=slotsFor(r,B.d),tod=ymd(new Date());
+ openDlg('線上訂位・'+r.name,`<form id="bf" novalidate>
+<div class="fg"><label for="bd">日期</label><select id="bd">${days.map(x=>{const v=ymd(x);return `<option value="${v}" ${v===B.d?'selected':''}>${x.getMonth()+1}/${x.getDate()}（${DN[x.getDay()]}）${v===tod?' 今天':''}</option>`}).join('')}</select></div>
+<div class="fg"><span>時段</span><div class="slots" id="bs">${sl.some(s=>!s.dis)?sl.map(s=>`<button type="button" class="slot" data-t="${s.t}" ${s.dis?'disabled':''} aria-pressed="${B.t===s.t}">${s.t}</button>`).join(''):'<p class="meta">這天已沒有可訂時段，請換一天。</p>'}</div><span class="meta" style="font-weight:400">刪除線為已滿或已過的時段</span></div>
+<div class="fg"><span>人數</span><div class="step"><button type="button" id="nm" aria-label="減少人數">−</button><output id="no">${B.n} 位</output><button type="button" id="np" aria-label="增加人數">+</button></div></div>
+<div class="fg"><label for="bn">訂位人姓名</label><input type="text" id="bn" autocomplete="name" value="${esc(B.name)}"></div>
+<div class="fg"><label for="bp">手機號碼</label><input type="tel" id="bp" autocomplete="tel" inputmode="tel" placeholder="0912345678" value="${esc(B.phone)}"></div>
+<div class="fg"><label for="bo">備註（選填）</label><textarea id="bo" rows="2" placeholder="例如：需要兒童椅、有人不吃辣">${esc(B.note)}</textarea></div>
+<p class="err" id="be" role="alert"></p>
+<div class="btns"><button class="btn" type="button" data-call="${r.id}">${ico('phone')}改打電話</button><button class="btn p" type="submit">確認訂位</button></div>
+<p class="meta">示範版本：訂位只存在這台裝置，不會真的送給店家。</p></form>`);
+ const keep=()=>{B.name=$('bn').value;B.phone=$('bp').value;B.note=$('bo').value};
+ $('bd').addEventListener('change',e=>{keep();B.d=e.target.value;B.t='';drawBook()});
+ $('bs').addEventListener('click',e=>{const s=e.target.closest('[data-t]');if(!s||s.disabled)return;B.t=s.dataset.t;document.querySelectorAll('#bs .slot').forEach(x=>x.setAttribute('aria-pressed',x===s))});
+ $('nm').addEventListener('click',()=>{B.n=Math.max(1,B.n-1);$('no').textContent=B.n+' 位'});
+ $('np').addEventListener('click',()=>{B.n=Math.min(12,B.n+1);$('no').textContent=B.n+' 位'});
+ $('bf').addEventListener('submit',ev=>{ev.preventDefault();keep();const er=$('be');
+  if(!B.t)return er.textContent='請選擇時段。';
+  if(!B.name.trim())return er.textContent='請填寫訂位人姓名。';
+  if(!/^09\d{8}$/.test(B.phone.replace(/[\s-]/g,'')))return er.textContent='手機號碼為 09 開頭共 10 碼。';
+  const code='TC'+Math.random().toString(36).slice(2,8).toUpperCase();
+  const rec={rid:B.rid,d:B.d,t:B.t,n:B.n,name:B.name.trim(),phone:B.phone.trim(),note:B.note.trim(),code,cx:false,at:Date.now()};
+  S.books.push(rec);learn(r,3);renderAll();
+  const dt=new Date(B.d+'T00:00');
+  openDlg('訂位完成',`<div class="done"><svg class="i" viewBox="0 0 24 24"><use href="#i-check"/></svg><p style="margin:4px 0">訂位代號</p><div class="code">${code}</div>
+<div class="sum"><b>${esc(r.name)}</b><br>${B.d.slice(5).replace('-','/')}（${DN[dt.getDay()]}）${B.t}・${B.n} 位<br>${esc(rec.name)}・${esc(rec.phone)}${rec.note?'<br>備註：'+esc(rec.note):''}</div>
+<p class="meta">請準時到店，保留 10 分鐘。要更改可到「訂位」頁或致電 ${r.phone}。</p>
+<div class="btns"><button class="btn" id="okX">繼續找餐廳</button><button class="btn p" id="goBk">查看我的訂位</button></div></div>`);
+  $('goBk').addEventListener('click',()=>{dlg.close();show('book')});
+  $('okX').addEventListener('click',()=>dlg.close());
+ });
+}
+function cancelAsk(code){
+ const b=S.books.find(x=>x.code===code),r=R.find(x=>x.id===b.rid);
+ openDlg('取消訂位',`<p style="margin-top:0">確定要取消 <b>${esc(r.name)}</b> ${b.d.slice(5).replace('-','/')} ${b.t}（${b.n} 位）的訂位嗎？</p><div class="btns"><button class="btn" id="cxN">保留訂位</button><button class="btn p" id="cxY">確定取消</button></div>`);
+ $('cxY').addEventListener('click',()=>{b.cx=true;save();renderAll();dlg.close()});
+ $('cxN').addEventListener('click',()=>dlg.close());
+}
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-sug],[data-pw],[data-auth],.oxa,[data-other],[data-rmx],[data-mode],[data-cx],[data-go],[data-fav],[data-detail],[data-book],[data-call],[data-cancel],[data-no],[data-cat],#widen');if(!t)return;
+ const d=t.dataset;
+ if(t.id==='widen'){Object.assign(S,{dist:10,budget:9999});return upd()}
+ if(d.go){if(dlg.open)dlg.close();return show(d.go)}
+ if(d.cx){const[k,v]=d.cx.split(':');S.ctx[k]=v;return upd()}
+ if(d.sug){sendChat(d.sug);return}
+ if(d.pw){const i=$(d.pw);const sh=i.type==='password';i.type=sh?'text':'password';t.textContent=sh?'隱藏':'顯示';t.setAttribute('aria-label',sh?'隱藏密碼':'顯示密碼');return}
+ if(d.auth){if(d.auth==='me')return show('me');if(d.auth==='logout'){A.cur='';saveA();renderAcct();return}const em=dlg.open&&$('aE')?$('aE').value:'';return authDlg(d.auth,em)}
+ if(d.mode){const prev=S.ctx.mode,m=prev===d.mode?'':d.mode;S.ctx.mode=m;
+  if(prev==='rain'&&m!=='rain')S.ctx.w='auto';
+  if(prev==='lunch'&&m!=='lunch')S.ctx.t='now';
+  if(m==='rain')S.ctx.w='rain';
+  if(m==='lunch'){const h=new Date().getHours();if(h<11||h>13)S.ctx.t='12'}
+  upd();return}
+ if(d.other){const box=t.parentElement;const wasOpen=oOpen||S.noX.length>0;oOpen=S.noX.length?true:!wasOpen;upd();const i=document.querySelector((box.id==='noC2'?'#noC2':'#noC')+' .oxi');if(i)i.focus();return}
+ if(d.rmx){S.noX=S.noX.filter(x=>x!==d.rmx);upd();return}
+ if(t.classList.contains('oxa')){addX(t.previousElementSibling.value);return}
+ if(d.no){S.no=S.no.includes(d.no)?S.no.filter(x=>x!==d.no):[...S.no,d.no];return upd()}
+ if(d.cat){S.want=S.want.length===1&&S.want[0]===d.cat?[]:[d.cat];upd();return scrollTo('pick')}
+ if(d.fav){if(S.fav.includes(d.fav))S.fav=S.fav.filter(x=>x!==d.fav);else{S.fav=[...S.fav,d.fav];learn(R.find(x=>x.id===d.fav),2)}save();renderAll();document.querySelectorAll(`[data-fav="${d.fav}"]`).forEach(h=>h.setAttribute('aria-pressed',S.fav.includes(d.fav)));return}
+ if(d.detail)return detail(d.detail);
+ if(d.book)return book(d.book);
+ if(d.call)return call(d.call);
+ if(d.cancel)return cancelAsk(d.cancel);
+});
+
+// ---- AI 美食助理
+let SAMPLE=null,busy=false,ctl=null;
+const CH=[];
+(async()=>{try{if(window.claude&&window.claude.use){const sm=await window.claude.use('sample');if(sm){SAMPLE=sm;renderChatHead()}}}catch(e){}})();
+function renderChatHead(){$('aiMode').textContent='由 Gemini AI 提供・會查詢本站餐廳資料'}
+
+const SUG=['今晚約會，預算 600 以內','月底省錢，不吃辣','下雨天想喝熱湯','四個人聚餐，有人吃素','午休 40 分鐘，附近快一點的'];
+function welcome(){const u=me();return `嗨${u?' '+u.name:''}！我是 AI 美食助理。\n告訴我你想吃什麼、有什麼不吃、預算多少，或今天的情境（約會、省錢、午休、聚餐、下雨天），我會從台中的餐廳裡幫你挑。\n\n目前位置：${here().name}，可以在首頁搜尋列切換。`}
+function chatCard(id){const r=R.find(x=>x.id===id);if(!r)return'';const e=evaluate(r);return `<div class="mc"><div class="ph">${photo(r)}</div><div><b>${esc(r.name)}</b><span class="meta">★ ${r.rating.toFixed(1)}・$${r.price}/人・${fmtKm(e.k)}・<span class="${e.st.open?'open':'closed'}">${e.st.txt}</span></span></div><div class="btns"><button class="btn" data-detail="${r.id}">詳情</button><button class="btn" data-call="${r.id}">${ico('phone')}電話</button><button class="btn p" data-book="${r.id}">訂位</button></div></div>`}
+function renderChat(){
+ renderChatHead();
+ const all=[{role:'assistant',content:welcome(),cards:[]},...CH];
+ $('msgs').innerHTML=all.map(m=>m.role==='user'?`<div class="m u"><div class="bb">${esc(m.content)}</div></div>`:`<div class="m a"><div class="bot">${ico('spark')}</div><div class="wrap"><div class="bb">${m.pending&&!m.content?'<span class="dots" aria-label="思考中"><span></span><span></span><span></span></span>':esc(m.content)}</div>${(m.cards||[]).map(chatCard).join('')}</div></div>`).join('');
+ $('sugg').innerHTML=CH.length&&busy?'':SUG.map(t=>`<button type="button" data-sug="${esc(t)}">${esc(t)}</button>`).join('');
+ $('cs').disabled=busy;
+ const ms=$('msgs');ms.scrollTop=ms.scrollHeight;
+}
+function withS(over,fn){const keys=['no','noX','want','budget','dist','openOnly','q','ctx'],bak={};keys.forEach(k=>bak[k]=S[k]);Object.assign(S,over);try{return fn()}finally{Object.assign(S,bak)}}
+function brief(e){const r=e.r;return{id:r.id,name:r.name,area:r.area,types:r.types,price_per_person:r.price,rating:r.rating,reviews:r.rc,distance:fmtKm(e.k),travel:travel(e.k),status:e.st.txt,match:e.sc+'%',dishes_that_fit:e.ok.slice(0,4).map(m=>m.n+' $'+m.p),reasons:reasons(e).slice(0,5)}}
+const TOOLS=[
+ {name:'search_restaurants',description:'搜尋本站台中餐廳資料庫（唯一可推薦的來源）。回傳依匹配度排序的前 6 家，含距離、營業狀態、符合條件的菜與推薦理由。沒填的欄位沿用使用者在網站上的設定。',
+  inputSchema:{type:'object',properties:{exclude:{type:'array',items:{type:'string',enum:['s','f','b','v']},description:'s=不吃辣 f=不吃海鮮 b=不吃牛 v=只吃素'},avoid_foods:{type:'array',items:{type:'string'},description:'其他不吃的食材，如 香菜、花生、蛋'},types:{type:'array',items:{type:'string',enum:WANT}},max_price:{type:'number',description:'每人預算上限（元）'},max_km:{type:'number'},scenario:{type:'string',enum:['','date','save','lunch','group','rain'],description:'情境：date約會 save省錢 lunch上班午休 group朋友聚餐 rain下雨天'},keyword:{type:'string',description:'菜名或店名關鍵字'},open_now:{type:'boolean'}}},
+  execute(i){const o={};if(i.exclude)o.no=i.exclude;if(i.avoid_foods)o.noX=i.avoid_foods;if(i.types)o.want=i.types;if(i.max_price)o.budget=i.max_price;if(i.max_km)o.dist=i.max_km;if(i.open_now!=null)o.openOnly=!!i.open_now;o.q=i.keyword||'';
+   const c={...S.ctx};if(i.scenario!=null){c.mode=i.scenario;if(i.scenario==='rain')c.w='rain'}o.ctx=c;
+   return withS(o,()=>{const L=results();return{location:here().name,now:period(cnow().getHours())+'時段',weather:WL[weather()],count:L.length,restaurants:L.slice(0,6).map(brief)}})}},
+ {name:'get_restaurant',description:'取得一家餐廳的完整資料：菜單（標記辣/海鮮/牛/素）、營業時間、氛圍、座位、出餐速度、優惠、風險提醒。',
+  inputSchema:{type:'object',properties:{id:{type:'string'}},required:['id']},
+  execute(i){const r=R.find(x=>x.id===i.id);if(!r)throw new Error('沒有這家店');const e=evaluate(r);return{...brief(e),hours:r.o+'-'+r.c+(r.off>=0?'，週'+DN[r.off]+'公休':''),phone:r.phone,menu:r.menu.map(m=>({name:m.n,price:m.p,tags:[...m.f].map(k=>TAG[k])})),info:r.at,risks:risks(e)}}}
+];
+function sysText(){const u=me();const nl=[...S.no.map(k=>NO.find(n=>n[0]===k)[1]),...S.noX.map(t=>'不吃'+t)];const tv=Object.entries(S.taste).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
+ return `你是「台中吃什麼」網站的 AI 美食助理，用繁體中文、口語親切地回答。
+規則：
+1. 只能推薦 search_restaurants 工具回傳的餐廳，絕不編造店名、價格或菜色。每次推薦前都要先呼叫工具，依使用者的話設定 exclude、types、max_price、scenario 等參數；使用者沒說要改天或之後才去，就設 open_now=true。
+2. 回覆精簡：一句理解需求的話，接著列 2–3 家，每家一行「店名｜每人價格｜距離 — 推薦理由（用工具回傳的理由與情境，例如氛圍、出餐速度、優惠）」。最後可以給一句小提醒或追問。
+3. 不要用 Markdown 粗體或標題，用「1.」「2.」編號即可。
+4. 回覆最後一行固定寫「推薦卡：」加上推薦餐廳的 id，用逗號分隔，例如「推薦卡：r6,r12」。沒有推薦就寫「推薦卡：無」。
+5. 使用者提到過敏時，提醒要向店家確認。與吃飯無關的問題，簡短帶回美食話題。
+使用者目前資訊：位置 ${here().name}；${period(cnow().getHours())}時段（${pad(cnow().getHours())}:${pad(cnow().getMinutes())}）；天氣 ${WL[weather()]}${S.ctx.w==='auto'?'（依季節推測）':''}；網站上已設定的飲食條件：${nl.join('、')||'無'}；常看的類型：${tv.join('、')||'尚無'}${u?'；暱稱 '+u.name:''}。`}
+function parseCards(t){const m=t.match(/推薦卡[:：]\s*([^\n]*)\s*$/);const ids=m?(m[1].match(/r\d+/g)||[]).filter(id=>R.some(r=>r.id===id)).slice(0,4):[];return{text:(m?t.slice(0,m.index):t).replace(/\*\*(.+?)\*\*/g,'$1').replace(/^#+\s*/gm,'').trim(),ids}}
+function localReply(q){
+ const later=/明天|週末|周末|下次|改天|之後|下週/.test(q);
+ const o={no:[...S.no],noX:[...S.noX],want:[],budget:S.budget,dist:S.dist,openOnly:!later,ctx:{...S.ctx,mode:''},q:''},got=[];
+ const add=(k,l)=>{if(!o.no.includes(k))o.no.push(k);got.push(l)};
+ if(/不.{0,2}辣|怕辣/.test(q))add('s','不吃辣');if(/不.{0,3}(海鮮|魚|蝦)/.test(q))add('f','不吃海鮮');if(/不.{0,2}牛/.test(q))add('b','不吃牛');if(/素/.test(q))add('v','吃素');
+ const syn={拉麵:'麵',麵:'麵',飯:'飯',丼:'日式',壽司:'日式',日式:'日式',日本:'日式',火鍋:'火鍋',鍋:'火鍋',小吃:'小吃',夜市:'小吃',早午餐:'早午餐',早餐:'早午餐',甜點:'甜點',甜:'甜點',冰:'甜點',燒烤:'燒烤',烤肉:'燒烤',燒肉:'燒烤'};
+ Object.entries(syn).forEach(([k,v])=>{if(q.includes(k)&&!o.want.includes(v))o.want.push(v)});
+ if(o.want.length)got.push('想吃'+o.want.join('、'));
+ const pm=q.match(/(\d{2,4})\s*(元|塊|以內|以下)|預算\s*\$?(\d{2,4})|\$(\d{2,4})/);if(pm){o.budget=+(pm[1]||pm[3]||pm[4]);got.push('每人 $'+o.budget+' 以內')}
+ const km=q.match(/(\d+(?:\.\d+)?)\s*(公里|km)/i);if(km){o.dist=+km[1];got.push(km[1]+' 公里內')}else if(/附近|走路|近一點/.test(q)){o.dist=1.5;got.push('附近走得到')}
+ const np=q.match(/([3-9三四五六七八九十])\s*(個人|位|人)/);
+ if(/約會|情侶|男友|女友|紀念日/.test(q))o.ctx.mode='date';else if(/省錢|便宜|月底|窮/.test(q)){o.ctx.mode='save';if(!pm){o.budget=200;got.push('平價')}}else if(/午休|上班|趕時間|快一點/.test(q))o.ctx.mode='lunch';else if(/聚餐|朋友|一群|同學/.test(q)||np)o.ctx.mode='group';else if(/雨/.test(q)){o.ctx.mode='rain';o.ctx.w='rain'}
+ if(/冷|熱湯|暖/.test(q)&&!o.ctx.mode)o.ctx.w='cold';
+ const mo=MODES.find(m=>m[0]===o.ctx.mode);if(mo)got.unshift(mo[1]);
+ const L=withS(o,()=>results().slice(0,3).map(e=>({e,rs:reasons(e)})));
+ if(!L.length)return{content:`抱歉，${got.join('、')||'這些條件'}在 ${here().name} 附近找不到符合的店。可以放寬預算或距離再問我一次。`,cards:[]};
+ return{content:`了解！${got.length?'你想要：'+got.join('、')+'。':''}在${here().name}附近幫你挑了這幾家：\n\n`+L.map(({e,rs},i)=>`${i+1}. ${e.r.name}｜$${e.r.price}/人｜${fmtKm(e.k)} — ${rs.slice(0,2).join('、')}`).join('\n')+'\n\n點下面的卡片可以看詳情或直接訂位。',cards:L.map(x=>x.e.r.id)};
+}
+async function sendChat(q){
+  q=q.trim();if(!q||busy)return;
+  CH.push({role:'user',content:q});const ph={role:'assistant',content:'',pending:true,cards:[]};CH.push(ph);busy=true;renderChat();
+  try{
+    const hist=CH.slice(0,-1).slice(-8).map(m=>({role:m.role==='assistant'?'model':'user',parts:[{text:m.raw||m.content}]}));
+    const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q,contextSummary:`位置:${here().name} 預算:${S.budget} 忌口:${S.no.join(',')}`,history:hist})});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const data=await r.json();
+    const p=parseCards(data.text||'');ph.content=p.text||'（沒有回覆，請再試一次）';ph.cards=p.ids;ph.raw=data.text;
+  }catch(err){
+    const lr=localReply(q);ph.content='（Gemini API 未連線，改用離線推薦）\n'+lr.content;ph.cards=lr.cards;
+  }
+  ph.pending=false;busy=false;renderChat();
+  (ph.cards||[]).slice(0,1).forEach(id=>learn(R.find(r=>r.id===id),1));
+}
+$('cf').addEventListener('submit',e=>{e.preventDefault();const v=$('ci').value;$('ci').value='';$('ci').style.height='';sendChat(v)});
+$('ci').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('cf').requestSubmit()}});
+$('ci').addEventListener('input',e=>{const t=e.target;t.style.height='';t.style.height=Math.min(t.scrollHeight,120)+'px'});
+$('chatClear').addEventListener('click',()=>{if(ctl)ctl.abort();CH.length=0;busy=false;renderChat()});
+renderAcct();
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('oxi')){e.preventDefault();addX(e.target.value)}});
+drawControls();renderAll();
+setInterval(()=>{renderCtx();renderHome()},60000);
+}
+</script>
+</body>
+</html>
